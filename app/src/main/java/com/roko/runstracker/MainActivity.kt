@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.roko.auth.presentation.intro.IntroScreen
 import com.roko.core.presentation.designsystem.AnalyticsIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 
@@ -23,7 +24,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             RunsTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(modifier = Modifier.padding(innerPadding))
+
+                    IntroScreen {  }
                 }
             }
         }
@@ -41,6 +43,6 @@ fun Greeting(modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     RunsTrackerTheme {
-        Greeting(Modifier)
+        IntroScreen {  }
     }
 }

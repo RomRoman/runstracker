@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Runs Tracker</string>
+    <string name="welcome_to_application">Welcome to RunsTracker!</string>
+    <string name="application_description">Run as never before, track you achivments, set your goals with our intuitive app.</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="sign_in">Sign In</string>
+</resources>
