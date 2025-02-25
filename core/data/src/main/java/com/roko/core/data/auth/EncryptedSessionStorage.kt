@@ -10,33 +10,33 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 class EncryptedSessionStorage(
- private val sharedPreferences: SharedPreferences
-): SessionStorage {
+    private val sharedPreferences: SharedPreferences
+) : SessionStorage {
 
- override suspend fun get(): AuthInfo? = withContext(Dispatchers.IO) {
-  val json = sharedPreferences.getString(KEY_AUTH_INFO, null)
-  json?.let {
-   Json.decodeFromString<AuthInfoSerializable>(json).toAuthInfoDomain()
-  }
- }
+    override suspend fun get(): AuthInfo? = withContext(Dispatchers.IO) {
+        val json = sharedPreferences.getString(KEY_AUTH_INFO, null)
+        json?.let {
+            Json.decodeFromString<AuthInfoSerializable>(it).toAuthInfoDomain()
+        }
+    }
 
- @SuppressLint("ApplySharedPref")
- override suspend fun set(authInfo: AuthInfo?) {
-  withContext(Dispatchers.IO) {
-   if (authInfo == null) {
-    sharedPreferences.edit().remove(KEY_AUTH_INFO).commit()
-    return@withContext
-   }
-   val json = Json.encodeToString(authInfo.toAuthInfoSerializable())
-   sharedPreferences
-    .edit()
-    .putString(KEY_AUTH_INFO, json)
-    .commit()
-  }
- }
+    @SuppressLint("ApplySharedPref")
+    override suspend fun set(authInfo: AuthInfo?) {
+        withContext(Dispatchers.IO) {
+            if (authInfo == null) {
+                sharedPreferences.edit().remove(KEY_AUTH_INFO).commit()
+                return@withContext
+            }
+            val json = Json.encodeToString(authInfo.toAuthInfoSerializable())
+            sharedPreferences
+                .edit()
+                .putString(KEY_AUTH_INFO, json)
+                .commit()
+        }
+    }
 
- companion object {
-  private const val KEY_AUTH_INFO = "key_auth_info"
- }
+    companion object {
+        private const val KEY_AUTH_INFO = "key_auth_info"
+    }
 
 }

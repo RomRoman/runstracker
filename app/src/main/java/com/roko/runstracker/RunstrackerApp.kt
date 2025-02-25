@@ -3,7 +3,7 @@ package com.roko.runstracker
 import android.app.Application
 import com.roko.auth.data.di.authDataModule
 import com.roko.auth.presentation.di.authViewModelModule
-import com.roko.core.data.networking.di.coreDataModule
+import com.roko.core.data.di.coreDataModule
 import com.roko.runstracker.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -25,7 +25,7 @@ class RunstrackerApp: Application() {
                 appModule,
                 authDataModule,
                 authViewModelModule,
-                coreDataModule
+                coreDataModule,
             )
         }
     }
