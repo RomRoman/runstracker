@@ -12,5 +12,6 @@ dependencies {
     implementation(projects.core.database)
     implementation(projects.core.domain)
 
+    implementation(libs.bundles.koin)
     implementation(libs.timber)
 }
