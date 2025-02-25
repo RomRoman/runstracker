@@ -10,5 +10,7 @@ data class RegisterState(
     val isPasswordVisible: Boolean = false,
     val passwordValidationState: PasswordValidationState = PasswordValidationState(),
     val isRegistering: Boolean = false,
-    val canRegister: Boolean = isEmailValid && passwordValidationState.isValidPassword && !isRegistering
-)
+) {
+    val canRegister: Boolean
+        get() = isEmailValid && passwordValidationState.isValidPassword && !isRegistering
+}

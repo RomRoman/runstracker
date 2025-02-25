@@ -54,6 +54,9 @@ dependencies {
     //Dynamic feature
     api(libs.play.feture.delivery)
 
+    //Koin
+    implementation(libs.bundles.koin)
+
     //Location
     implementation(libs.google.android.gms.play.services.location)
 

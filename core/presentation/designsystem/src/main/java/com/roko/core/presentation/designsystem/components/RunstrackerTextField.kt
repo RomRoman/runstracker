@@ -1,6 +1,5 @@
 package com.roko.core.presentation.designsystem.components
 
-import android.inputmethodservice.Keyboard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +38,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.roko.core.presentation.designsystem.CheckIcon
-import com.roko.core.presentation.designsystem.CrossIcon
 import com.roko.core.presentation.designsystem.EmailIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 

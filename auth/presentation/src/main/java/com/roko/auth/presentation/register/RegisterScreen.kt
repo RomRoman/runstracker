@@ -47,6 +47,8 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RegisterScreenRoot(
+    onSignInClick: () -> Unit,
+    onSuccessfulRegistration: () -> Unit,
     viewModel: RegisterViewModel = koinViewModel()
 ) {
     RegisterScreen(
@@ -116,7 +118,7 @@ private fun RegisterScreen(
             )
             Spacer(modifier = Modifier.height(16.dp))
             RunstrackerPasswordTextField(
-                state = state.email,
+                state = state.password,
                 hint = stringResource(R.string.password),
                 title = stringResource(R.string.password),
                 isPasswordVisible = state.isPasswordVisible,
