@@ -19,6 +19,7 @@ val DarkColorScheme = darkColorScheme(
     onBackground = RunstrackerWhite,
     onSurface = RunstrackerWhite,
     onSurfaceVariant = RunstrackerGray,
+    error = RunstrackerDarkRed
 )
 
 @Composable

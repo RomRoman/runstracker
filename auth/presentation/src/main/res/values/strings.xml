@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Runs Tracker</string>
+    <string name="welcome_to_application">Welcome to RunsTracker!</string>
+    <string name="application_description">Run as never before, track you achivments, set your goals with our intuitive app.</string>
+    <string name="sign_up">Sign Up</string>
+    <string name="sign_in">Sign In</string>
+    <string name="create_account">Create account</string>
+    <string name="already_have_an_account">Already have an account?</string>
+    <string name="login">Login</string>
+    <string name="email_hint">example@yourmail.com</string>
+    <string name="email">Email</string>
+    <string name="email_description">Must be a valid email</string>
+    <string name="password">Password</string>
+    <string name="at_least_x_characters">At least %d characters valid</string>
+    <string name="at_least_one_number">At least one number</string>
+    <string name="contains_lowercase_character">Contains lowercase character</string>
+    <string name="contains_uppercase_character">Contains uppercase character</string>
+    <string name="register">Register</string>
+    <string name="error_email_exists">Oops, user with this email already exixsts</string>
+    <string name="registration_successful">Registration successful! You can log in now.</string>
+    <string name="hi_there">Hi there!</string>
+    <string name="app_welcome_text">Run with us, record your progress, analyze your runs and achive new goals with Runstrecker.</string>
+    <string name="dont_have_an_account">Don\'t have an account?</string>
+    <string name="you_are_logged_in">You\'re logged in</string>
+    <string name="error_login">The email or password is incorrect.</string>
+</resources>
