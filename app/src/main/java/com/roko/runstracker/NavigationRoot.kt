@@ -11,6 +11,7 @@ import androidx.navigation.compose.navigation
 import com.roko.auth.presentation.intro.IntroScreenRoot
 import com.roko.auth.presentation.login.LoginScreenRoot
 import com.roko.auth.presentation.register.RegisterScreenRoot
+import com.roko.run.presentation.runs_overview.RunsOverviewScreenRoot
 
 @Composable
 fun NavigationRoot(
@@ -84,8 +85,8 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
         startDestination = "runs_overview",
         route = "run"
     ) {
-        composable("run_overview") {
-            Text(text = "Runs overview")
+        composable("runs_overview") {
+            RunsOverviewScreenRoot()
         }
     }
 }

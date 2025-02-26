@@ -31,12 +31,12 @@ class MainActivity : ComponentActivity() {
         setContent {
             RunsTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    innerPadding
                     if(!viewModel.state.isCheckingAuth) {
                         val navController = rememberNavController()
                         NavigationRoot(
                             navController = navController,
                             isLoggedIn = viewModel.state.isLoggedIn,
-                            modifier = Modifier.padding(innerPadding)
                         )
                     }
                 }
