@@ -9,6 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import com.roko.auth.presentation.intro.IntroScreenRoot
+import com.roko.auth.presentation.login.LoginScreenRoot
 import com.roko.auth.presentation.register.RegisterScreenRoot
 
 @Composable
@@ -22,6 +23,7 @@ fun NavigationRoot(
         modifier = modifier
     ) {
         authGraph(navController)
+        runGraph(navController)
     }
 
 }
@@ -54,7 +56,35 @@ private fun NavGraphBuilder.authGraph(navController: NavHostController) {
             )
         }
         composable("login") {
-            Text(text = "Login")
+            LoginScreenRoot(
+                onLoginSuccess = {
+                    navController.navigate("run") {
+                        popUpTo("auth") {
+                            inclusive = true
+                        }
+                    }
+                },
+                onSignUpClick = {
+                    navController.navigate("register") {
+                        popUpTo("login") {
+                            inclusive = true
+                            saveState = true
+                        }
+                        restoreState = true
+                    }
+                }
+            )
+        }
+    }
+}
+
+private fun NavGraphBuilder.runGraph(navController: NavHostController) {
+    navigation(
+        startDestination = "runs_overview",
+        route = "run"
+    ) {
+        composable("run_overview") {
+            Text(text = "Runs overview")
         }
     }
 }

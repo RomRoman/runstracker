@@ -81,7 +81,13 @@ fun RegisterScreenRoot(
 
     RegisterScreen(
         state = viewModel.state,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when (action) {
+                RegisterAction.OnLoginClick -> onSignInClick()
+                else -> Unit
+            }
+            viewModel::onAction
+        }
     )
 }
 
@@ -107,7 +113,7 @@ private fun RegisterScreen(
                 withStyle(
                     style = SpanStyle(
                         fontFamily = Poppins,
-                        color = RunstrackerGray
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 ) {
                     append(stringResource(R.string.already_have_an_account) + " ")
@@ -123,7 +129,7 @@ private fun RegisterScreen(
                             )
                         ),
                         linkInteractionListener = {
-                            onAction(RegisterAction.onLoginClick)
+                            onAction(RegisterAction.OnLoginClick)
                         }
                     )
                 ) {
@@ -151,7 +157,7 @@ private fun RegisterScreen(
                 title = stringResource(R.string.password),
                 isPasswordVisible = state.isPasswordVisible,
                 onTogglePasswordVisibility = {
-                    RegisterAction.onTogglePasswordVisibilityClick
+                    onAction(RegisterAction.OnTogglePasswordVisibilityClick)
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -188,7 +194,7 @@ private fun RegisterScreen(
                 enabled = state.canRegister,
                 modifier = Modifier.fillMaxWidth(),
                 onClick = {
-                    onAction(RegisterAction.onRegisterClick)
+                    onAction(RegisterAction.OnRegisterClick)
                 }
             )
         }
