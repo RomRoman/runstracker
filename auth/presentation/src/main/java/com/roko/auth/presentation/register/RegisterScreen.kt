@@ -86,7 +86,7 @@ fun RegisterScreenRoot(
                 RegisterAction.OnLoginClick -> onSignInClick()
                 else -> Unit
             }
-            viewModel::onAction
+            viewModel.onAction(action)
         }
     )
 }
