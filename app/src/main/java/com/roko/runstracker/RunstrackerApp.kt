@@ -4,7 +4,7 @@ import android.app.Application
 import com.roko.auth.data.di.authDataModule
 import com.roko.auth.presentation.di.authViewModelModule
 import com.roko.core.data.di.coreDataModule
-import com.roko.run.presentation.runs_overview.di.runViewModelModule
+import com.roko.run.presentation.di.runViewModelModule
 import com.roko.runstracker.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger

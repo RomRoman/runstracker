@@ -1,6 +1,5 @@
 package com.roko.runstracker
 
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
@@ -11,6 +10,7 @@ import androidx.navigation.compose.navigation
 import com.roko.auth.presentation.intro.IntroScreenRoot
 import com.roko.auth.presentation.login.LoginScreenRoot
 import com.roko.auth.presentation.register.RegisterScreenRoot
+import com.roko.run.presentation.active_run.ActiveRunScreenRoot
 import com.roko.run.presentation.runs_overview.RunsOverviewScreenRoot
 
 @Composable
@@ -86,7 +86,14 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
         route = "run"
     ) {
         composable("runs_overview") {
-            RunsOverviewScreenRoot()
+            RunsOverviewScreenRoot(
+                onStartRunClick = {
+                    navController.navigate("active_run")
+                }
+            )
+        }
+        composable("active_run") {
+            ActiveRunScreenRoot()
         }
     }
 }

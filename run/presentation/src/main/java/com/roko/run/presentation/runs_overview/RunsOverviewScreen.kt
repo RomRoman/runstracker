@@ -27,10 +27,17 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun RunsOverviewScreenRoot(
+    onStartRunClick: () -> Unit,
     viewModel: RunsOverviewViewModel = koinViewModel()
 ) {
     RunsOverviewScreen(
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when(action) {
+                RunsOverviewAction.OnStartRunClick -> onStartRunClick()
+                else -> Unit
+            }
+            viewModel.onAction(action)
+        }
     )
 }
 
