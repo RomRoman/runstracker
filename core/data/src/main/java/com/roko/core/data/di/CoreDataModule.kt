@@ -9,7 +9,7 @@ import org.koin.dsl.module
 
 val coreDataModule = module {
     single {
-        HttpClientFactory().build()
+        HttpClientFactory(it.get()).build()
     }
 
     singleOf(::EncryptedSessionStorage).bind<SessionStorage>()
