@@ -142,11 +142,7 @@ fun RunstrackerPasswordTextField(
                         innerBox()
                     }
                     Spacer(modifier = Modifier.width(16.dp))
-                    IconButton(
-                        onClick = {
-                            onTogglePasswordVisibility
-                        }
-                    ) {
+                    IconButton(onClick = onTogglePasswordVisibility) {
                         Icon(
                             imageVector = if (isPasswordVisible) {
                                 EyeClosedIcon
