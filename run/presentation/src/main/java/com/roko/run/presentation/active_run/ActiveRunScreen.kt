@@ -1,5 +1,12 @@
 package com.roko.run.presentation.active_run
 
+import android.Manifest
+import android.content.Context
+import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,18 +15,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.core.presentation.designsystem.StartIcon
 import com.roko.core.presentation.designsystem.StopIcon
+import com.roko.core.presentation.designsystem.components.RunstrackerDialog
 import com.roko.core.presentation.designsystem.components.RunstrackerFloatingActionButton
+import com.roko.core.presentation.designsystem.components.RunstrackerOutlinedActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 import com.roko.core.presentation.designsystem.components.RunstrackerToolbar
 import com.roko.run.presentation.R
 import com.roko.run.presentation.active_run.components.RunDataCard
+import com.roko.run.presentation.util.hasLocationPermission
+import com.roko.run.presentation.util.hasNotificationPermission
+import com.roko.run.presentation.util.shouldShowLocationPermissionRational
+import com.roko.run.presentation.util.shouldShowNotificationPermissionRational
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -38,6 +53,60 @@ private fun ActiveRunScreen(
     state: ActiveRunState,
     onAction: (ActiveRunAction) -> Unit
 ) {
+    val context = LocalContext.current
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { perms ->
+        val hasCourseLocationPermission = perms[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        val hasFineLocationPermission = perms[Manifest.permission.ACCESS_FINE_LOCATION] == true
+        val hasNotificationPermission = if (Build.VERSION.SDK_INT >= 33) {
+            perms[Manifest.permission.POST_NOTIFICATIONS] == true
+        } else true
+
+        val activity = context as ComponentActivity
+        val shouldShowLocationRationale = activity.shouldShowLocationPermissionRational()
+        val shouldShowNotificationRationale = activity.shouldShowNotificationPermissionRational()
+
+        onAction(
+            ActiveRunAction.SubmitLocationPermissionInfo(
+                acceptedLocationPermission = hasCourseLocationPermission && hasFineLocationPermission,
+                showLocationRationale = shouldShowLocationRationale
+            )
+        )
+
+        onAction(
+            ActiveRunAction.SubmitNotificationPermissionInfo(
+                acceptedNotificationPermission = hasNotificationPermission,
+                showNotificationRationale = shouldShowNotificationRationale
+            )
+        )
+
+    }
+    LaunchedEffect(true) {
+        val activity = context as ComponentActivity
+        val shouldShowLocationRationale = activity.shouldShowLocationPermissionRational()
+        val shouldShowNotificationRationale = activity.shouldShowNotificationPermissionRational()
+
+        onAction(
+            ActiveRunAction.SubmitLocationPermissionInfo(
+                acceptedLocationPermission = context.hasLocationPermission(),
+                showLocationRationale = shouldShowLocationRationale
+            )
+        )
+
+        onAction(
+            ActiveRunAction.SubmitNotificationPermissionInfo(
+                acceptedNotificationPermission = context.hasNotificationPermission(),
+                showNotificationRationale = shouldShowNotificationRationale
+            )
+        )
+
+        if (!shouldShowLocationRationale && !shouldShowNotificationRationale) {
+            permissionLauncher.requestAppPermissions(context)
+        }
+
+    }
+
     RunstrackerScaffold(
         withGradient = false,
         topAppBar = {
@@ -83,6 +152,61 @@ private fun ActiveRunScreen(
             )
         }
     }
+
+    if (state.showLocationRational || state.showNotificationRational) {
+        RunstrackerDialog(
+            title = stringResource(R.string.permission_required),
+            onDismiss = { /* Normal dismissing not allowed here */ },
+            description = when {
+                state.showLocationRational && state.showNotificationRational -> {
+                    stringResource(R.string.location_and_notification_rationale)
+                }
+                state.showLocationRational -> {
+                    stringResource(R.string.location_rationale)
+                }
+                else -> {
+                    stringResource(R.string.notification_rationale)
+                }
+            },
+            primaryButton = {
+                RunstrackerOutlinedActionButton(
+                    text = stringResource(R.string.okay),
+                    isLoading = false,
+                    onClick = {
+                        onAction(ActiveRunAction.DismissRationalDialog)
+                        permissionLauncher.requestAppPermissions(context)
+                    }
+                )
+            }
+
+        )
+    }
+
+}
+
+private fun ActivityResultLauncher<Array<String>>.requestAppPermissions(
+    context: Context
+) {
+    val hasLocationPermission = context.hasLocationPermission()
+    val hasNotificationPermission = context.hasNotificationPermission()
+
+    val locationPermission = arrayOf(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION,
+    )
+
+    val notificationPermission = if (Build.VERSION.SDK_INT >= 33) {
+        arrayOf(Manifest.permission.POST_NOTIFICATIONS)
+    } else arrayOf()
+
+    when {
+        !hasLocationPermission && !hasNotificationPermission -> {
+            launch(locationPermission + notificationPermission)
+        }
+        !hasLocationPermission -> launch(locationPermission)
+        !hasNotificationPermission -> launch(notificationPermission)
+    }
+
 }
 
 @Preview
