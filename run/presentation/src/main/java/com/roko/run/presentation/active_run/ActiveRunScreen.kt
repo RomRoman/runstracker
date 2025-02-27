@@ -175,7 +175,8 @@ private fun ActiveRunScreen(
                     onClick = {
                         onAction(ActiveRunAction.DismissRationalDialog)
                         permissionLauncher.requestAppPermissions(context)
-                    }
+                    },
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
 
