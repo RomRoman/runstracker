@@ -15,9 +15,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import com.roko.core.presentation.designsystem.RunsTrackerTheme
 
 @Composable
 fun RunstrackerDialog(
@@ -28,9 +30,7 @@ fun RunstrackerDialog(
     modifier: Modifier = Modifier,
     secondaryButton: @Composable () -> Unit = {}
 ) {
-    Dialog(
-        onDismissRequest = onDismiss
-    ) {
+    Dialog(onDismissRequest = onDismiss) {
         Column(
         modifier = modifier
             .clip(RoundedCornerShape(15.dp))
@@ -51,18 +51,36 @@ fun RunstrackerDialog(
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-        }
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            secondaryButton()
-            primaryButton()
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                secondaryButton()
+                primaryButton()
+            }
         }
-
     }
 
+}
+
+@Preview
+@Composable
+private fun RunstrackerDialogPreview() {
+    RunsTrackerTheme {
+        RunstrackerDialog(
+            title = "My dialog",
+            onDismiss = { },
+            description = "Some text of dialog in body of a dialog",
+            primaryButton = {
+                RunstrackerOutlinedActionButton(
+                    text = "Okay",
+                    isLoading = false,
+                    onClick = {},
+                )
+            }
+        )
+    }
 }
