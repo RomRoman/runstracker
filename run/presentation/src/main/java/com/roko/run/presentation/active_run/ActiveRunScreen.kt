@@ -31,6 +31,7 @@ import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 import com.roko.core.presentation.designsystem.components.RunstrackerToolbar
 import com.roko.run.presentation.R
 import com.roko.run.presentation.active_run.components.RunDataCard
+import com.roko.run.presentation.active_run.map.TrackerMap
 import com.roko.run.presentation.util.hasLocationPermission
 import com.roko.run.presentation.util.hasNotificationPermission
 import com.roko.run.presentation.util.shouldShowLocationPermissionRational
@@ -142,6 +143,15 @@ private fun ActiveRunScreen(
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.surface)
         ) {
+
+            TrackerMap(
+                isRunFinished = state.isRunFinished,
+                currentLocation = state.currentLocation,
+                locations = state.runData.locations,
+                onSnapshot = {/* TODO() */},
+                modifier = Modifier.fillMaxSize()
+            )
+
             RunDataCard(
                 elapsedTime = state.elapsedTime,
                 runData = state.runData,
