@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.core.presentation.designsystem.StartIcon
 import com.roko.core.presentation.designsystem.StopIcon
+import com.roko.core.presentation.designsystem.components.RunstrackerActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerDialog
 import com.roko.core.presentation.designsystem.components.RunstrackerFloatingActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerOutlinedActionButton
@@ -161,6 +162,34 @@ private fun ActiveRunScreen(
                     .fillMaxWidth()
             )
         }
+    }
+
+    if (!state.shouldTrack && state.hasStartedRunning) {
+        RunstrackerDialog(
+            title = stringResource(R.string.running_is_paused),
+            onDismiss = { onAction(ActiveRunAction.OnResumeRunClick) },
+            description = stringResource(R.string.resume_or_finish_run),
+            primaryButton = {
+                RunstrackerActionButton(
+                    text = stringResource(R.string.resume),
+                    isLoading = false,
+                    onClick = {
+                        onAction(ActiveRunAction.OnResumeRunClick)
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+            },
+            secondaryButton = {
+                RunstrackerOutlinedActionButton(
+                    text = stringResource(R.string.finish),
+                    isLoading = state.isSavingRun,
+                    onClick = {
+                        onAction(ActiveRunAction.OnFinishRunClick)
+                    },
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        )
     }
 
     if (state.showLocationRational || state.showNotificationRational) {
