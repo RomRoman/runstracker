@@ -34,9 +34,10 @@ object PolylineColorCalculator {
         colorMid: Color,
         colorEnd: Color,
     ): Color {
-        val ratio = ((speedKmh - minSpeed) / (maxSpeed - speedKmh)).coerceIn(0.0..1.0)
+        val ratio = ((speedKmh - minSpeed) / (maxSpeed - minSpeed)).coerceIn(0.0..1.0)
         val colorInt = if (ratio <= 0.5) {
             val startToMidRatio = ratio / 0.5
+
             ColorUtils.blendARGB(colorStart.toArgb(), colorMid.toArgb(), startToMidRatio.toFloat())
         } else {
             val midToEndRatio = (ratio - 0.5) / 0.5

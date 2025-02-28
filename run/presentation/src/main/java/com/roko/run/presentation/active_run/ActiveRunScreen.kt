@@ -127,7 +127,7 @@ private fun ActiveRunScreen(
                     StartIcon
                 },
                 onClick = {
-                    onAction(ActiveRunAction.OnFinishRunClick)
+                    onAction(ActiveRunAction.OnToggleRunClick)
                 },
                 iconSize = 20.dp,
                 contentDescription = if(state.shouldTrack) {
