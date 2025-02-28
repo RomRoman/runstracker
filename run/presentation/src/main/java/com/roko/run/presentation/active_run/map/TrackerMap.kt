@@ -86,6 +86,9 @@ fun TrackerMap(
             zoomControlsEnabled = false
         )
     ) {
+
+        RunstrackerPolylines(locations = locations)
+
         if (!isRunFinished && currentLocation != null) {
             MarkerComposable(
                 currentLocation,
