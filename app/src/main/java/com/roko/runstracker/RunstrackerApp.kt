@@ -4,6 +4,7 @@ import android.app.Application
 import com.roko.auth.data.di.authDataModule
 import com.roko.auth.presentation.di.authViewModelModule
 import com.roko.core.data.di.coreDataModule
+import com.roko.core.database.di.databaseModule
 import com.roko.run.location.di.locationModule
 import com.roko.run.presentation.di.runViewModelModule
 import com.roko.runstracker.di.appModule
@@ -32,7 +33,8 @@ class RunstrackerApp: Application() {
                 authViewModelModule,
                 coreDataModule,
                 runViewModelModule,
-                locationModule
+                locationModule,
+                databaseModule
             )
         }
     }
