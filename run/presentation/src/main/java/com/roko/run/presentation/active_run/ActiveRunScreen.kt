@@ -33,6 +33,7 @@ import com.roko.core.presentation.designsystem.components.RunstrackerToolbar
 import com.roko.run.presentation.R
 import com.roko.run.presentation.active_run.components.RunDataCard
 import com.roko.run.presentation.active_run.map.TrackerMap
+import com.roko.run.presentation.active_run.service.ActiveRunService
 import com.roko.run.presentation.util.hasLocationPermission
 import com.roko.run.presentation.util.hasNotificationPermission
 import com.roko.run.presentation.util.shouldShowLocationPermissionRational
@@ -41,10 +42,12 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ActiveRunScreenRoot(
+    onServiceToggle: (isServiceRunning: Boolean) -> Unit,
     viewModel: ActiveRunViewModel = koinViewModel()
 ) {
     ActiveRunScreen(
         state = viewModel.state,
+        onServiceToggle = onServiceToggle,
         onAction = viewModel::onAction
     )
 }
@@ -53,6 +56,7 @@ fun ActiveRunScreenRoot(
 @Composable
 private fun ActiveRunScreen(
     state: ActiveRunState,
+    onServiceToggle: (isServiceRunning: Boolean) -> Unit,
     onAction: (ActiveRunAction) -> Unit
 ) {
     val context = LocalContext.current
@@ -107,6 +111,18 @@ private fun ActiveRunScreen(
             permissionLauncher.requestAppPermissions(context)
         }
 
+    }
+
+    LaunchedEffect(key1 = state.isRunFinished) {
+        if (state.isRunFinished) {
+            onServiceToggle(false)
+        }
+    }
+
+    LaunchedEffect(key1 = state.shouldTrack) {
+        if (context.hasLocationPermission() && state.shouldTrack && !ActiveRunService.isServiceActive) {
+            onServiceToggle(true)
+        }
     }
 
     RunstrackerScaffold(
@@ -255,6 +271,7 @@ private fun ActiveRunScreenPreview() {
     RunsTrackerTheme {
         ActiveRunScreen(
             state = ActiveRunState(),
+            onServiceToggle = {},
             onAction = {}
         )
     }
