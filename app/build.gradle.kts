@@ -1,7 +1,6 @@
 plugins {
     alias(libs.plugins.runstracker.android.application.compose)
     alias(libs.plugins.runstracker.jvm.ktor)
-    alias(libs.plugins.mapsplatform.secrets.plugin)
 }
 
 android {
