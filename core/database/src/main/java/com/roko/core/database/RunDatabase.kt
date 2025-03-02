@@ -3,13 +3,21 @@ package com.roko.core.database
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.roko.core.database.dao.RunDao
+import com.roko.core.database.dao.RunPendingSyncDao
+import com.roko.core.database.entities.DeletedRunSyncEntity
 import com.roko.core.database.entities.RunEntity
+import com.roko.core.database.entities.RunPendingSyncEntity
 
 
 @Database(
-    entities = [RunEntity::class],
+    entities = [
+        RunEntity::class,
+        RunPendingSyncEntity::class,
+        DeletedRunSyncEntity::class
+    ],
     version = 1
 )
 abstract class RunDatabase: RoomDatabase() {
     abstract val runDao: RunDao
+    abstract val runPendingSyncDao: RunPendingSyncDao
 }

@@ -25,6 +25,7 @@ class RunsOverviewViewModel(
         }.launchIn(viewModelScope)
 
         viewModelScope.launch {
+            runRepository.syncPendingRuns()
             runRepository.fetchRuns()
         }
 
