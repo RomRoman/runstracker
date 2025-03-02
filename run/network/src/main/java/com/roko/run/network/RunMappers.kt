@@ -26,5 +26,5 @@ fun Run.toCreateRunRequest() = CreateRunRequest(
     avgSpeedKmh = avgSpeedKmh,
     maxSpeedKmh = maxSpeedKmh,
     totalElevationMeters = totalElevationMeters,
-    epochMillis = dateTimeUtc.toEpochSecond() * 1_0000
+    epochMillis = dateTimeUtc.toEpochSecond() * 1_000
 )

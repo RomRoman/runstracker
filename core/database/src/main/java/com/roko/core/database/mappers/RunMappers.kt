@@ -24,7 +24,7 @@ fun RunEntity.toRun() = Run(
 
 fun Run.toRunEntity() = RunEntity(
     id = id ?: ObjectId().toHexString(),
-    durationMillis = duration.inWholeSeconds,
+    durationMillis = duration.inWholeMilliseconds,
     distanceMeters = distanceMeters,
     maxSpeedKmh = maxSpeedKmh,
     dataTimeUtc = dateTimeUtc.toInstant().toString(),
