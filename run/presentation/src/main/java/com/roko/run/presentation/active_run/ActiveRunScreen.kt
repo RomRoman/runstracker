@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.ActivityResultLauncher
@@ -31,6 +32,7 @@ import com.roko.core.presentation.designsystem.components.RunstrackerFloatingAct
 import com.roko.core.presentation.designsystem.components.RunstrackerOutlinedActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 import com.roko.core.presentation.designsystem.components.RunstrackerToolbar
+import com.roko.core.presentation.ui.ObserveAsEvents
 import com.roko.run.presentation.R
 import com.roko.run.presentation.active_run.components.RunDataCard
 import com.roko.run.presentation.active_run.map.TrackerMap
@@ -44,13 +46,41 @@ import java.io.ByteArrayOutputStream
 
 @Composable
 fun ActiveRunScreenRoot(
+    onFinished: () -> Unit,
+    onBackClicked: () -> Unit,
     onServiceToggle: (isServiceRunning: Boolean) -> Unit,
     viewModel: ActiveRunViewModel = koinViewModel()
 ) {
+
+    val context = LocalContext.current
+    ObserveAsEvents(flow = viewModel.events) { event ->
+        when(event) {
+            is ActiveRunEvent.Error -> {
+                Toast.makeText(
+                    context,
+                    event.error.asString(context),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+            ActiveRunEvent.RunSaved -> onFinished()
+        }
+    }
+
     ActiveRunScreen(
         state = viewModel.state,
         onServiceToggle = onServiceToggle,
-        onAction = viewModel::onAction
+        onAction = { action ->
+            when(action) {
+                ActiveRunAction.OnBackClick -> {
+                    if (!viewModel.state.hasStartedRunning) {
+                        onBackClicked()
+                    }
+                }
+                else -> Unit
+            }
+            viewModel.onAction(action)
+
+        }
     )
 }
 

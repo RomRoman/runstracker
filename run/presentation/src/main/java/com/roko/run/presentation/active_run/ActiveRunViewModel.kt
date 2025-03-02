@@ -8,6 +8,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roko.core.domain.location.Location
 import com.roko.core.domain.run.Run
+import com.roko.core.domain.run.RunRepository
+import com.roko.core.domain.util.Result
+import com.roko.core.presentation.ui.asUiText
 import com.roko.run.domain.LocationDataCalculator
 import com.roko.run.domain.RunningTracker
 import com.roko.run.presentation.active_run.service.ActiveRunService
@@ -24,7 +27,8 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 
 class ActiveRunViewModel(
-    private val runningTracker: RunningTracker
+    private val runningTracker: RunningTracker,
+    private val runRepository: RunRepository,
 ): ViewModel() {
 
     var state by mutableStateOf(ActiveRunState(
@@ -149,9 +153,17 @@ class ActiveRunViewModel(
                 mapPictureUrl = null
             )
 
-            //TODO: Save run in repository
+            runningTracker.finishRun() // Call it before the when block to be insure it finishes the run before ViewModel will be erased
 
-            runningTracker.finishRun()
+            when(val result = runRepository.upsertRun(run, mapPictureBytes)) {
+                is Result.Error -> {
+                    eventChannel.send(ActiveRunEvent.Error(result.error.asUiText()))
+                }
+                is Result.Success -> {
+                    eventChannel.send(ActiveRunEvent.RunSaved)
+                }
+            }
+
             state = state.copy(isSavingRun = false)
         }
     }

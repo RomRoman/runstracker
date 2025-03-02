@@ -6,6 +6,7 @@ import com.roko.auth.presentation.di.authViewModelModule
 import com.roko.core.data.di.coreDataModule
 import com.roko.core.database.di.databaseModule
 import com.roko.run.location.di.locationModule
+import com.roko.run.network.di.networkModule
 import com.roko.run.presentation.di.runViewModelModule
 import com.roko.runstracker.di.appModule
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +35,8 @@ class RunstrackerApp: Application() {
                 coreDataModule,
                 runViewModelModule,
                 locationModule,
-                databaseModule
+                databaseModule,
+                networkModule
             )
         }
     }
