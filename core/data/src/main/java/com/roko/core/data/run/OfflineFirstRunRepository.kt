@@ -1,5 +1,6 @@
 package com.roko.core.data.run
 
+import com.roko.core.data.networking.get
 import com.roko.core.database.dao.RunPendingSyncDao
 import com.roko.core.database.mappers.toRun
 import com.roko.core.domain.SessionStorage
@@ -13,6 +14,10 @@ import com.roko.core.domain.util.DataError
 import com.roko.core.domain.util.EmptyResult
 import com.roko.core.domain.util.Result
 import com.roko.core.domain.util.asEmptyDataResult
+import io.ktor.client.HttpClient
+import io.ktor.client.plugins.auth.Auth
+import io.ktor.client.plugins.auth.providers.BearerAuthProvider
+import io.ktor.client.plugins.plugin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -26,7 +31,8 @@ class OfflineFirstRunRepository(
     private val applicationScope: CoroutineScope,
     private val runPendingSyncDao: RunPendingSyncDao,
     private val sessionStorage: SessionStorage,
-    private val syncRunScheduler: SyncRunScheduler
+    private val syncRunScheduler: SyncRunScheduler,
+    private val client: HttpClient
 ): RunRepository {
 
     override fun getRuns(): Flow<List<Run>> {
@@ -144,5 +150,21 @@ class OfflineFirstRunRepository(
             deleteJobs.forEach { it.join() }
 
         }
+    }
+
+    override suspend fun deleteAllRuns() {
+        localRunDatasource.deleteAllRuns()
+    }
+
+    override suspend fun logout(): EmptyResult<DataError.Network> {
+        val result = client.get<Unit>(
+            route = "/logout"
+        ).asEmptyDataResult()
+
+        client.plugin(Auth).providers.filterIsInstance<BearerAuthProvider>()
+            .firstOrNull()
+            ?.clearToken()
+
+        return result
     }
 }

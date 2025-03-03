@@ -90,6 +90,13 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
     ) {
         composable("runs_overview") {
             RunsOverviewScreenRoot(
+                onLogoutClick = {
+                    navController.navigate("auth") {
+                        popUpTo("run") {
+                            inclusive = true
+                        }
+                    }
+                },
                 onStartRunClick = {
                     navController.navigate("active_run")
                 }
