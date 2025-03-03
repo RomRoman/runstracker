@@ -90,6 +90,13 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
     ) {
         composable("runs_overview") {
             RunsOverviewScreenRoot(
+                onLogoutClick = {
+                    navController.navigate("auth") {
+                        popUpTo("run") {
+                            inclusive = true
+                        }
+                    }
+                },
                 onStartRunClick = {
                     navController.navigate("active_run")
                 }
@@ -105,6 +112,12 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
         ) {
             val context = LocalContext.current
             ActiveRunScreenRoot(
+                onFinished = {
+                    navController.navigateUp()
+                },
+                onBackClicked = {
+                    navController.navigateUp()
+                },
                 onServiceToggle = { shouldServiceRun ->
                     if (shouldServiceRun) {
                         context.startService(

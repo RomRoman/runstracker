@@ -15,5 +15,6 @@ sealed interface ActiveRunAction {
         val showNotificationRationale: Boolean
     ): ActiveRunAction
     data object DismissRationalDialog: ActiveRunAction
+    class OnRunProcess(val mapPictureBytes: ByteArray): ActiveRunAction
 
 }

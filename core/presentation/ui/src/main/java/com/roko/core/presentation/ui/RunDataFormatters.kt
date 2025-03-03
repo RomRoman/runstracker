@@ -15,9 +15,11 @@ fun Duration.formatted(): String {
     return "$hours:$minutes:$seconds"
 }
 
-fun Double.toFormattedKm(): String {
-    return "${roundToDecimals(1)} km"
-}
+fun Double.toFormattedKm() = "${roundToDecimals(1)} km"
+
+fun Double.toFormattedKmh() = "${roundToDecimals(1)} km/h"
+
+fun Int.toFormattedMeters() = "$this m"
 
 fun Duration.toFormattedPace(distanceKm: Double): String {
     if (this == Duration.ZERO || distanceKm <= 0.0) {
