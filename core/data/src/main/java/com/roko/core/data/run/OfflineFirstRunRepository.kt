@@ -44,6 +44,7 @@ class OfflineFirstRunRepository(
             is Result.Error -> result.asEmptyDataResult()
             is Result.Success -> {
                 applicationScope.async {
+                    localRunDatasource.deleteAllRuns() // clear DB before inserting runs from server
                     localRunDatasource.upsertRuns(result.data).asEmptyDataResult()
                 }.await()
             }
@@ -95,7 +96,7 @@ class OfflineFirstRunRepository(
             remoteRunDataSource.deleteRun(id)
         }.await()
 
-        if (remoteResult !is Result.Error) {
+        if (remoteResult is Result.Error) {
             applicationScope.launch {
                 syncRunScheduler.scheduleSync(
                     type = SyncRunScheduler.SyncType.DeleteRun(id)
