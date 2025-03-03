@@ -43,11 +43,13 @@ import com.roko.core.domain.location.Location
 import com.roko.core.domain.location.LocationTimestamp
 import com.roko.core.presentation.designsystem.RunIcon
 import com.roko.run.presentation.R
+import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@OptIn(DelicateCoroutinesApi::class)
 @Composable
 fun TrackerMap(
     isRunFinished: Boolean,

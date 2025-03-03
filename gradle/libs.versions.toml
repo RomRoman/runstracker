@@ -125,6 +125,7 @@ runstracker-android-library = { id = "runstracker.android.library", version = "u
 runstracker-android-library-compose = { id = "runstracker.android.library.compose", version = "unspecified" }
 runstracker-android-feature-ui = { id = "runstracker.android.feature.ui", version = "unspecified"}
 runstracker-android-room = { id = "runstracker.android.room", version = "unspecified"}
+runstracker-android-dynamic-feature = { id = "runstracker.android.dynamic.feature", version = "unspecified"}
 runstracker-jvm-library = { id = "runstracker.jvm.library", version = "unspecified"}
 runstracker-jvm-ktor = { id = "runstracker.jvm.ktor", version = "unspecified"}
 

@@ -44,6 +44,11 @@ gradlePlugin {
             implementationClass = "AndroidRoomConventionPlugin"
         }
 
+        register("androidDynamicFeature") {
+            id = "runstracker.android.dynamic.feature"
+            implementationClass = "AndroidDynamicFeatureConventionPlugin"
+        }
+
         register("jvmLibrary") {
             id = "runstracker.jvm.library"
             implementationClass = "JvmLibraryConventionPlugin"
