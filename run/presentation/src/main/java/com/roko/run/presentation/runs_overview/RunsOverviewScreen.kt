@@ -36,6 +36,7 @@ import org.koin.androidx.compose.koinViewModel
 fun RunsOverviewScreenRoot(
     onStartRunClick: () -> Unit,
     onLogoutClick: () -> Unit,
+    onAnalyticsClick: () -> Unit,
     viewModel: RunsOverviewViewModel = koinViewModel()
 ) {
 
@@ -43,6 +44,7 @@ fun RunsOverviewScreenRoot(
         state = viewModel.state,
         onAction = { action ->
             when(action) {
+                RunsOverviewAction.OnAnalyticsClick -> onAnalyticsClick()
                 RunsOverviewAction.OnStartRunClick -> onStartRunClick()
                 RunsOverviewAction.OnLogoutClick -> onLogoutClick()
                 else -> Unit

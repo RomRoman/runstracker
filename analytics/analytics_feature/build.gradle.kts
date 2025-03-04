@@ -13,4 +13,6 @@ dependencies {
     implementation(projects.analytics.data)
     implementation(projects.core.database)
 
+    implementation(libs.androidx.navigation.compose)
+
 }

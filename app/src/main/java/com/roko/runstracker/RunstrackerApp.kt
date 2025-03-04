@@ -1,6 +1,8 @@
 package com.roko.runstracker
 
 import android.app.Application
+import android.content.Context
+import com.google.android.play.core.splitcompat.SplitCompat
 import com.roko.auth.data.di.authDataModule
 import com.roko.auth.presentation.di.authViewModelModule
 import com.roko.core.data.di.coreDataModule
@@ -44,4 +46,10 @@ class RunstrackerApp: Application() {
             )
         }
     }
+
+    override fun attachBaseContext(base: Context?) {
+        super.attachBaseContext(base)
+        SplitCompat.install(this)
+    }
+
 }

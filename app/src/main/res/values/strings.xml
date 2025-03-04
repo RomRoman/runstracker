@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">RunsTracker</string>
     <string name="title_analytics_feature">Analytics</string>
+    <string name="error_loading_analytics_module">Couldn\'t load analytics module</string>
+    <string name="error_installing_analytics_module">Couldn\'t install analytics module</string>
+    <string name="analytics_module_installed">Analytics modile was successfully installed</string>
+    <string name="installing_module">Installing module</string>
 </resources>

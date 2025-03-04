@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.runstracker.android.library)
+    alias(libs.plugins.runstracker.android.room)
 }
 
 android {
