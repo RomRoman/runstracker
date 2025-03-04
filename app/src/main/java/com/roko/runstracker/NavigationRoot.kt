@@ -20,6 +20,7 @@ import com.roko.run.presentation.runs_overview.RunsOverviewScreenRoot
 fun NavigationRoot(
     navController: NavHostController,
     isLoggedIn: Boolean,
+    onAnalyticsClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -28,7 +29,7 @@ fun NavigationRoot(
         modifier = modifier
     ) {
         authGraph(navController)
-        runGraph(navController)
+        runGraph(navController, onAnalyticsClick)
     }
 
 }
@@ -83,7 +84,10 @@ private fun NavGraphBuilder.authGraph(navController: NavHostController) {
     }
 }
 
-private fun NavGraphBuilder.runGraph(navController: NavHostController) {
+private fun NavGraphBuilder.runGraph(
+    navController: NavHostController,
+    onAnalyticsClick: () -> Unit
+) {
     navigation(
         startDestination = "runs_overview",
         route = "run"
@@ -97,6 +101,7 @@ private fun NavGraphBuilder.runGraph(navController: NavHostController) {
                         }
                     }
                 },
+                onAnalyticsClick = onAnalyticsClick,
                 onStartRunClick = {
                     navController.navigate("active_run")
                 }
