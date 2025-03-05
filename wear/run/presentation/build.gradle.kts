@@ -13,6 +13,7 @@ android {
 dependencies {
 
     implementation(projects.core.presentation.designsystemWear)
+    implementation(projects.core.presentation.ui)
 
     implementation(libs.androidx.wear.compose.foundation)
     implementation(libs.androidx.wear.compose.material3)
