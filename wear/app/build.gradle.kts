@@ -11,6 +11,8 @@ android {
 }
 
 dependencies {
+    implementation(projects.core.presentation.designsystemWear)
+
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.ui.graphics)
