@@ -76,6 +76,7 @@ private fun TrackerScreenRootScreen(
             context,
             Manifest.permission.BODY_SENSORS
         ) == PackageManager.PERMISSION_GRANTED
+        onAction(TrackerAction.OnBodySensorPermissionResult(hasBodySensorsPermission))
 
         val hasNotificationPermission = if (Build.VERSION.SDK_INT >= 33) {
             ContextCompat.checkSelfPermission(
