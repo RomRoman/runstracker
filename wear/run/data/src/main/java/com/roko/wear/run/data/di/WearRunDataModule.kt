@@ -13,4 +13,7 @@ val werRunDataModule = module {
     singleOf(::HealthServicesExerciseTracker).bind<ExerciseTracker>()
     singleOf(::WatchToPhoneConnector).bind<PhoneConnector>()
     singleOf(::RunningWearTracker)
+    single {
+        get<RunningWearTracker>().elapsedTime
+    }
 }

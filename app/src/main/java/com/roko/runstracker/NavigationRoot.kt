@@ -13,7 +13,7 @@ import com.roko.auth.presentation.intro.IntroScreenRoot
 import com.roko.auth.presentation.login.LoginScreenRoot
 import com.roko.auth.presentation.register.RegisterScreenRoot
 import com.roko.run.presentation.active_run.ActiveRunScreenRoot
-import com.roko.run.presentation.active_run.service.ActiveRunService
+import com.roko.core.notification.ActiveRunService
 import com.roko.run.presentation.runs_overview.RunsOverviewScreenRoot
 
 @Composable

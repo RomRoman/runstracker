@@ -9,6 +9,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.roko.core.notification.ActiveRunService
 import com.roko.core.presentation.designsystem_wear.RunstrackerWearTheme
 import com.roko.wear.run.presentation.TrackerScreenRoot
 
@@ -22,7 +23,22 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             RunstrackerWearTheme {
-                TrackerScreenRoot()
+                TrackerScreenRoot(
+                    onServiceToggle = { shouldStartRunning ->
+                        if (shouldStartRunning) {
+                            startService(
+                                ActiveRunService.createStartIntent(
+                                    applicationContext, this::class.java
+                                )
+                            )
+                        } else {
+                            startService(
+                                ActiveRunService.createStopIntent(applicationContext)
+                            )
+                        }
+
+                    }
+                )
             }
 
         }

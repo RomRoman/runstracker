@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roko.core.connectivity.domain.messaging.MessagingAction
 import com.roko.core.domain.util.Result
+import com.roko.core.notification.ActiveRunService
 import com.roko.wear.run.domain.ExerciseTracker
 import com.roko.wear.run.domain.PhoneConnector
 import com.roko.wear.run.domain.RunningWearTracker
@@ -29,7 +30,11 @@ class TrackerViewModel(
     private val runningTracker: RunningWearTracker
 ): ViewModel() {
 
-    var state by mutableStateOf(TrackerState())
+    var state by mutableStateOf(TrackerState(
+        hasStartedRunning = ActiveRunService.isServiceActive.value,
+        isRunActive = ActiveRunService.isServiceActive.value && runningTracker.isTracking.value,
+        isTrackable = ActiveRunService.isServiceActive.value
+    ))
         private set
 
     private val hasBodySensorPermission = MutableStateFlow(false)

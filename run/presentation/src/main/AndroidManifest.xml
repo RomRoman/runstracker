@@ -17,7 +17,7 @@
             android:value="@integer/google_play_services_version" />
 
         <service
-            android:name=".active_run.service.ActiveRunService"
+            android:name="com.roko.core.notification.ActiveRunService"
             android:foregroundServiceType="location" />
 
     </application>
