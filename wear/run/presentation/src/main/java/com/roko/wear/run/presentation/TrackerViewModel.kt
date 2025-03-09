@@ -1,3 +1,5 @@
+@file:Suppress("OPT_IN_USAGE")
+
 package com.roko.wear.run.presentation
 
 import androidx.compose.runtime.getValue
@@ -17,12 +19,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 class TrackerViewModel(
     private val exerciseTracker: ExerciseTracker,
@@ -101,13 +106,42 @@ class TrackerViewModel(
             state = state.copy(canTrackHeartRate = isHeartRateSupported)
         }
 
-        runningTracker
-            .heartRate
+        val isAmbientMode = snapshotFlow { state.isAmbientMode }
+
+        // Use sample to reduce frequency of data updating in Ambient mode
+        isAmbientMode
+            .flatMapLatest { isAmbientModeEnabled ->
+                if (isAmbientModeEnabled) {
+                    runningTracker
+                        .heartRate
+                        .sample(10.seconds)
+                } else {
+                    runningTracker.heartRate
+                }
+            }
             .onEach {
                 state = state.copy(heartRate = it)
             }
             .launchIn(viewModelScope)
 
+        // Use sample to reduce frequency of data updating in Ambient mode
+        isAmbientMode
+            .flatMapLatest { isAmbientModeEnabled ->
+                if (isAmbientModeEnabled) {
+                    runningTracker
+                        .elapsedTime
+                        .sample(10.seconds)
+                } else {
+                    runningTracker.elapsedTime
+                }
+            }
+            .onEach {
+                state = state.copy(elapsedDuration = it)
+            }
+            .launchIn(viewModelScope)
+
+        // Distance updating on each 100m and that is not a frequent event
+        // stay as it is even in Ambient mode
         runningTracker
             .distanceMeters
             .onEach {
@@ -115,12 +149,6 @@ class TrackerViewModel(
             }
             .launchIn(viewModelScope)
 
-        runningTracker
-            .elapsedTime
-            .onEach {
-                state = state.copy(elapsedDuration = it)
-            }
-            .launchIn(viewModelScope)
 
         listenToPhoneActions()
 
@@ -161,6 +189,17 @@ class TrackerViewModel(
                         )
                     }
                 }
+            }
+            is TrackerAction.OnEnterAmbientMode -> {
+                state = state.copy(
+                    isAmbientMode = true,
+                    burnInProtectionRequired = action.burnInProtectionRequired
+                )
+            }
+            TrackerAction.OnExitAmbientMode -> {
+                state = state.copy(
+                    isAmbientMode = false
+                )
             }
         }
     }

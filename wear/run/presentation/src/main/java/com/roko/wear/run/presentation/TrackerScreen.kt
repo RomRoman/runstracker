@@ -49,6 +49,8 @@ import com.roko.core.presentation.ui.ObserveAsEvents
 import com.roko.core.presentation.ui.formatted
 import com.roko.core.presentation.ui.toFormattedHeartRate
 import com.roko.core.presentation.ui.toFormattedKm
+import com.roko.wear.run.presentation.ambient.AmbientObserver
+import com.roko.wear.run.presentation.ambient.ambientMode
 import com.roko.wear.run.presentation.components.RunDataCard
 import org.koin.androidx.compose.koinViewModel
 
@@ -129,11 +131,21 @@ private fun TrackerScreenRootScreen(
 
     }
 
+    AmbientObserver(
+        onEnterAmbient = {
+            onAction(TrackerAction.OnEnterAmbientMode(it.burnInProtectionRequired))
+        },
+        onExitAmbient = {
+            onAction(TrackerAction.OnExitAmbientMode)
+        }
+    )
+
     if (state.isConnectedPhoneNearby) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background),
+                .background(MaterialTheme.colorScheme.background)
+                .ambientMode(state.isAmbientMode, state.burnInProtectionRequired),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {

@@ -19,6 +19,7 @@ dependencies {
     implementation(projects.core.notification)
     implementation(projects.wear.run.domain)
 
+    implementation(libs.androidx.wear)
     implementation(libs.androidx.wear.compose.foundation)
     implementation(libs.androidx.wear.compose.material3)
     implementation(libs.androidx.wear.compose.ui.tooling)
