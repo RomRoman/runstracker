@@ -186,7 +186,7 @@ private fun ButtonsPanel(
                     onAction(TrackerAction.OnToggleRunClick)
                 }
             )
-            if (isRunActive && hasStartedRunning) {
+            if (!isRunActive && hasStartedRunning) {
                 FilledTonalIconButton(
                     onClick = {
                         onAction(TrackerAction.OnFinishRunClick)

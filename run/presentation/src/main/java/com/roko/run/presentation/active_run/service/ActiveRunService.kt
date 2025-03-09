@@ -33,6 +33,7 @@ class ActiveRunService: Service() {
     private val baseNotification by lazy {
         NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(com.roko.core.presentation.designsystem.R.drawable.logo)
+            .setOnlyAlertOnce(true)
             .setContentTitle(getString(R.string.active_run))
     }
 

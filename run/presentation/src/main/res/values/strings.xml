@@ -25,4 +25,7 @@
     <string name="total_elevation">Total Elevation</string>
     <string name="avg_speed">Ø Speed</string>
     <string name="delete">Delete</string>
+    <string name="heart_rate">Heart rate</string>
+    <string name="avg_heart_rate">Ø Heart Rate</string>
+    <string name="max_heart_rate">Max Heart Rate</string>
 </resources>
