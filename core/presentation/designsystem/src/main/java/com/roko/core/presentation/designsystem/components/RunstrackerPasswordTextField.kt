@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
@@ -58,7 +59,16 @@ fun RunstrackerPasswordTextField(
     hint: String,
     title: String?,
     modifier: Modifier = Modifier,
+    keyboardAction: (() -> Unit)? = null
 ) {
+
+    val keyboardActionHandler = KeyboardActionHandler { defaultAction ->
+        keyboardAction?.let {
+            it()
+            defaultAction()
+        } ?:
+        defaultAction()
+    }
     var isFocused by remember {
         mutableStateOf(false)
     }
@@ -88,7 +98,7 @@ fun RunstrackerPasswordTextField(
             textStyle = LocalTextStyle.current.copy(
                 color = MaterialTheme.colorScheme.onBackground
             ),
-
+            onKeyboardAction = keyboardActionHandler,
             cursorBrush = SolidColor(MaterialTheme.colorScheme.onBackground),
             modifier = Modifier
                 .clip(RoundedCornerShape(16.dp))

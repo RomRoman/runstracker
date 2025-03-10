@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
@@ -25,6 +26,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
@@ -105,6 +107,8 @@ private fun RegisterScreen(
                 .padding(vertical = 32.dp)
                 .padding(top = 16.dp)
         ) {
+
+            val focusManager = LocalFocusManager.current
             Text(
                 text = stringResource(R.string.create_account),
                 style = MaterialTheme.typography.headlineMedium
@@ -148,7 +152,8 @@ private fun RegisterScreen(
                 title = stringResource(R.string.email),
                 additionalInfo = stringResource(R.string.email_description),
                 modifier = Modifier.fillMaxWidth(),
-                keyboardType = KeyboardType.Email
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next
             )
             Spacer(modifier = Modifier.height(16.dp))
             RunstrackerPasswordTextField(
@@ -158,6 +163,12 @@ private fun RegisterScreen(
                 isPasswordVisible = state.isPasswordVisible,
                 onTogglePasswordVisibility = {
                     onAction(RegisterAction.OnTogglePasswordVisibilityClick)
+                },
+                keyboardAction = {
+                    focusManager.clearFocus()
+                    if (state.canRegister) {
+                        onAction(RegisterAction.OnRegisterClick)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )

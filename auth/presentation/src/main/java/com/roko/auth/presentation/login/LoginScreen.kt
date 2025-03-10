@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
@@ -23,6 +24,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
@@ -30,8 +32,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.roko.auth.presentation.R
-import com.roko.auth.presentation.register.RegisterAction
-import com.roko.core.presentation.designsystem.CheckIcon
 import com.roko.core.presentation.designsystem.EmailIcon
 import com.roko.core.presentation.designsystem.Poppins
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
@@ -98,6 +98,9 @@ private fun LoginScreen(
                 .padding(vertical = 32.dp)
                 .padding(top = 16.dp)
         ) {
+
+            val focusManager = LocalFocusManager.current
+
             Text(
                 text = stringResource(R.string.hi_there),
                 fontWeight = FontWeight.SemiBold,
@@ -119,7 +122,8 @@ private fun LoginScreen(
                 hint = stringResource(R.string.email_hint),
                 title = stringResource(R.string.email),
                 modifier = Modifier.fillMaxWidth(),
-                keyboardType = KeyboardType.Email
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next
             )
             Spacer(modifier = Modifier.height(16.dp))
             RunstrackerPasswordTextField(
@@ -130,6 +134,12 @@ private fun LoginScreen(
                 onTogglePasswordVisibility = {
                     onAction(LoginAction.OnTogglePasswordVisibility)
                 },
+                keyboardAction = {
+                    focusManager.clearFocus()
+                    if (state.canLogin) {
+                        onAction(LoginAction.OnLoginClick)
+                    }
+                                 },
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(modifier = Modifier.height(32.dp))
