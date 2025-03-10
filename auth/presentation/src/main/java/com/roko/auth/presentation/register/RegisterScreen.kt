@@ -1,7 +1,6 @@
 package com.roko.auth.presentation.register
 
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +24,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
@@ -52,9 +50,7 @@ import com.roko.core.presentation.designsystem.EmailIcon
 import com.roko.core.presentation.designsystem.Poppins
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.core.presentation.designsystem.RunstrackerDarkRed
-import com.roko.core.presentation.designsystem.RunstrackerGray
 import com.roko.core.presentation.designsystem.RunstrackerGreen
-import com.roko.core.presentation.designsystem.components.GradientBackground
 import com.roko.core.presentation.designsystem.components.RunstrackerActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerPasswordTextField
 import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
@@ -255,8 +251,8 @@ private fun RegisterScreen(
 @Composable
 fun PasswordRequirement(
     text: String,
+    modifier: Modifier = Modifier,
     isValid: Boolean = false,
-    modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier,
