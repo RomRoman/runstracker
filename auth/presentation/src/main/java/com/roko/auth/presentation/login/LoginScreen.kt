@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -35,9 +36,9 @@ import com.roko.auth.presentation.R
 import com.roko.core.presentation.designsystem.EmailIcon
 import com.roko.core.presentation.designsystem.Poppins
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
-import com.roko.core.presentation.designsystem.components.GradientBackground
 import com.roko.core.presentation.designsystem.components.RunstrackerActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerPasswordTextField
+import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 import com.roko.core.presentation.designsystem.components.RunstrackerTextField
 import com.roko.core.presentation.ui.ObserveAsEvents
 import org.koin.androidx.compose.koinViewModel
@@ -89,13 +90,14 @@ private fun LoginScreen(
     state: LoginState,
     onAction: (LoginAction) -> Unit
 ) {
-    GradientBackground {
+    RunstrackerScaffold { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .padding(innerPadding)
                 .padding(horizontal = 16.dp)
-                .padding(vertical = 32.dp)
+                .padding(vertical = 16.dp)
                 .padding(top = 16.dp)
         ) {
 
@@ -142,17 +144,7 @@ private fun LoginScreen(
                                  },
                 modifier = Modifier.fillMaxWidth(),
             )
-            Spacer(modifier = Modifier.height(32.dp))
-            RunstrackerActionButton(
-                text = stringResource(R.string.login),
-                isLoading = state.isLoggingIn,
-                enabled = state.canLogin && !state.isLoggingIn,
-                onClick = {
-                    onAction(LoginAction.OnLoginClick)
-                },
-                modifier = Modifier.fillMaxWidth()
-            )
-
+            Spacer(modifier = Modifier.height(16.dp))
 
             val annotatedString = buildAnnotatedString {
                 withStyle(
@@ -184,15 +176,29 @@ private fun LoginScreen(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f),
+                    .weight(1f)
+                    .imePadding(),
                 contentAlignment = Alignment.BottomCenter
-
             ) {
-
-                Text(
-                    text = annotatedString,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    RunstrackerActionButton(
+                        text = stringResource(R.string.login),
+                        isLoading = state.isLoggingIn,
+                        enabled = state.canLogin && !state.isLoggingIn,
+                        onClick = {
+                            focusManager.clearFocus()
+                            onAction(LoginAction.OnLoginClick)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    Text(
+                        text = annotatedString,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
             }
         }
     }

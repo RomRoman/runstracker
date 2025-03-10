@@ -3,6 +3,7 @@ package com.roko.auth.presentation.intro
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -17,13 +18,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.util.fastCbrt
 import com.roko.auth.presentation.R
 import com.roko.core.presentation.designsystem.LogoIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
-import com.roko.core.presentation.designsystem.components.GradientBackground
 import com.roko.core.presentation.designsystem.components.RunstrackerActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerOutlinedActionButton
+import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 
 @Composable
 fun IntroScreenRoot(
@@ -32,7 +32,7 @@ fun IntroScreenRoot(
 ) {
     IntroScreen(
         onAction = { action ->
-            when(action) {
+            when (action) {
                 IntroAction.onSignInClick -> onSignInClick()
                 IntroAction.onSignUpClick -> onSignUpClick()
             }
@@ -44,51 +44,54 @@ fun IntroScreenRoot(
 fun IntroScreen(
     onAction: (IntroAction) -> Unit
 ) {
-    GradientBackground {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentAlignment = Alignment.Center
-        ) {
-            RunsTrackerLogoVertical()
-        }
-        Column(modifier = Modifier
-            .fillMaxWidth()
-            .padding(16.dp)
-            .padding(bottom = 48.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.welcome_to_application),
-                color = MaterialTheme.colorScheme.onBackground,
-                fontSize = 20.sp
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = stringResource(R.string.application_description),
-                style = MaterialTheme.typography.bodySmall
-            )
-            Spacer(modifier = Modifier.height(32.dp))
-            RunstrackerOutlinedActionButton(
-                text = stringResource(R.string.sign_in),
-                isLoading = false,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    onAction(IntroAction.onSignInClick)
-                }
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            RunstrackerActionButton(
-                text = stringResource(R.string.sign_up),
-                isLoading = false,
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    onAction(IntroAction.onSignUpClick)
-                }
-            )
+    RunstrackerScaffold { innerPadding ->
+        Column(modifier = Modifier.padding(innerPadding)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                contentAlignment = Alignment.Center
+
+            ) {
+                RunsTrackerLogoVertical()
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.welcome_to_application),
+                    color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 20.sp
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = stringResource(R.string.application_description),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Spacer(modifier = Modifier.height(32.dp))
+                RunstrackerOutlinedActionButton(
+                    text = stringResource(R.string.sign_in),
+                    isLoading = false,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onAction(IntroAction.onSignInClick)
+                    }
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                RunstrackerActionButton(
+                    text = stringResource(R.string.sign_up),
+                    isLoading = false,
+                    modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onAction(IntroAction.onSignUpClick)
+                    }
+                )
+            }
         }
     }
-
 }
 
 @Composable
@@ -111,7 +114,7 @@ fun RunsTrackerLogoVertical(modifier: Modifier = Modifier) {
             color = MaterialTheme.colorScheme.onBackground
         )
     }
-    
+
 }
 
 @Preview
