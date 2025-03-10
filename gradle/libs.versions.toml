@@ -36,6 +36,14 @@ kotlinx-serialization = "1.6.3"
 secretsPlugin = "2.0.1"
 playServicesMaps = "19.1.0"
 annotation = "1.9.1"
+playServicesWearable = "19.0.0"
+composeMaterial = "1.4.1"
+composeFoundation = "1.4.1"
+wearToolingPreview = "1.0.0"
+composeUiTooling = "1.4.1"
+composeMaterial3 = "1.0.0-alpha33"
+health = "1.0.0-rc02"
+wear = "1.3.0"
 
 # Project versions
 projectApplicationId = "com.roko.runstracker"
@@ -96,6 +104,14 @@ org-mongodb-bson = { module = "org.mongodb:bson", version.ref = "bson" }
 play-services-maps = { group = "com.google.android.gms", name = "play-services-maps", version.ref = "playServicesMaps" }
 google-maps-android-utils-ktx = { module = "com.google.maps.android:maps-utils-ktx", version.ref = "mapsUtils"}
 annotation = { group = "androidx.annotation", name = "annotation", version.ref = "annotation" }
+play-services-wearable = { group = "com.google.android.gms", name = "play-services-wearable", version.ref = "playServicesWearable" }
+androidx-wear-compose-material = { group = "androidx.wear.compose", name = "compose-material", version.ref = "composeMaterial" }
+androidx-wear-compose-foundation = { group = "androidx.wear.compose", name = "compose-foundation", version.ref = "composeFoundation" }
+androidx-wear-tooling-preview = { group = "androidx.wear", name = "wear-tooling-preview", version.ref = "wearToolingPreview" }
+androidx-wear-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "composeMaterial3" }
+androidx-wear-compose-ui-tooling = { group = "androidx.wear.compose", name = "compose-ui-tooling", version.ref = "composeUiTooling" }
+androidx-health-services-client = { group = "androidx.health", name = "health-services-client", version.ref = "health" }
+androidx-wear = { group = "androidx.wear", name = "wear", version.ref = "wear" }
 
 # Gradle
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
@@ -121,6 +137,7 @@ mapsplatform-secrets-plugin = { id = "com.google.android.libraries.mapsplatform.
 # Own plugins
 runstracker-android-application = { id = "runstracker.android.application", version = "unspecified" }
 runstracker-android-application-compose = { id = "runstracker.android.application.compose", version = "unspecified" }
+runstracker-android-application-wear-compose = { id = "runstracker.android.application.wear.compose", version = "unspecified" }
 runstracker-android-library = { id = "runstracker.android.library", version = "unspecified" }
 runstracker-android-library-compose = { id = "runstracker.android.library.compose", version = "unspecified" }
 runstracker-android-feature-ui = { id = "runstracker.android.feature.ui", version = "unspecified"}

@@ -5,6 +5,7 @@ import android.content.Context
 import com.google.android.play.core.splitcompat.SplitCompat
 import com.roko.auth.data.di.authDataModule
 import com.roko.auth.presentation.di.authViewModelModule
+import com.roko.core.connectivity.data.di.coreConnectivityDataModule
 import com.roko.core.data.di.coreDataModule
 import com.roko.core.database.di.databaseModule
 import com.roko.run.data.di.runDataModule
@@ -42,7 +43,8 @@ class RunstrackerApp: Application() {
                 locationModule,
                 databaseModule,
                 networkModule,
-                runDataModule
+                runDataModule,
+                coreConnectivityDataModule
             )
         }
     }

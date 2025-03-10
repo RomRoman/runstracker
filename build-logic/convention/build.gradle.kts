@@ -24,6 +24,11 @@ gradlePlugin {
             implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
 
+        register("androidApplicationWearCompose") {
+            id = "runstracker.android.application.wear.compose"
+            implementationClass = "AndroidApplicationWearComposeConventionPlugin"
+        }
+
         register("androidLibrary") {
             id = "runstracker.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"

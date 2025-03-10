@@ -255,7 +255,15 @@ fun DataGrid(
         RunDataUi(
             name = stringResource(R.string.total_elevation),
             value = run.totalElevation
-        )
+        ),
+        RunDataUi(
+            name = stringResource(R.string.avg_heart_rate),
+            value = run.avgHeartRate
+        ),
+        RunDataUi(
+            name = stringResource(R.string.max_heart_rate),
+            value = run.maxHeartRate
+        ),
     )
     var maxWidthPx by remember {
         mutableIntStateOf(0)
@@ -314,7 +322,9 @@ private fun RunListItemPreview() {
                 location = Location(0.0, 0.0),
                 maxSpeedKmh = 15.764,
                 totalElevationMeters = 45,
-                mapPictureUrl = null
+                mapPictureUrl = null,
+                avgHeartRate = 105,
+                maxHeartRate = 147
             ).toRunUi(),
             onDeleteClick = {}
         )

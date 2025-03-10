@@ -2,6 +2,7 @@ package com.roko.run.presentation.runs_overview.mappers
 
 import com.roko.core.domain.run.Run
 import com.roko.core.presentation.ui.formatted
+import com.roko.core.presentation.ui.toFormattedHeartRate
 import com.roko.core.presentation.ui.toFormattedKm
 import com.roko.core.presentation.ui.toFormattedKmh
 import com.roko.core.presentation.ui.toFormattedMeters
@@ -28,6 +29,8 @@ fun Run.toRunUi(): RunUi {
         maxSpeed = maxSpeedKmh.toFormattedKmh(),
         pace = duration.toFormattedPace(distanceKm),
         totalElevation = totalElevationMeters.toFormattedMeters(),
-        mapPictureUrl = mapPictureUrl
+        mapPictureUrl = mapPictureUrl,
+        avgHeartRate = avgHeartRate.toFormattedHeartRate(),
+        maxHeartRate = maxHeartRate.toFormattedHeartRate()
     )
 }

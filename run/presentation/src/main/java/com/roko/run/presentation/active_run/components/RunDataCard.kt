@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.core.presentation.ui.formatted
+import com.roko.core.presentation.ui.toFormattedHeartRate
 import com.roko.core.presentation.ui.toFormattedKm
 import com.roko.core.presentation.ui.toFormattedPace
 import com.roko.run.domain.RunData
@@ -59,6 +60,12 @@ fun RunDataCard(
             RunDataItem(
                 title = stringResource(R.string.distance),
                 value = (runData.distanceMeters / 1_000.0).toFormattedKm(),
+                modifier = Modifier
+                    .defaultMinSize(minWidth = 75.dp)
+            )
+            RunDataItem(
+                title = stringResource(R.string.heart_rate),
+                value = runData.heartRates.lastOrNull().toFormattedHeartRate(),
                 modifier = Modifier
                     .defaultMinSize(minWidth = 75.dp)
             )

@@ -32,6 +32,7 @@ fun Duration.toFormattedPace(distanceKm: Double): String {
     return "$avgPaceMinutes:$avgPaceSeconds / km"
 }
 
+fun Int?.toFormattedHeartRate() = if (this != null) "$this bpm" else "-"
 
 
 private fun Double.roundToDecimals(decimalCount: Int): Double {

@@ -9,5 +9,7 @@ data class RunUi(
     val maxSpeed: String,
     val pace: String,
     val totalElevation: String,
+    val avgHeartRate: String,
+    val maxHeartRate: String,
     val mapPictureUrl: String?,
 )
