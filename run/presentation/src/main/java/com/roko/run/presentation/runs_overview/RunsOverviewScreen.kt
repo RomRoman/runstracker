@@ -3,6 +3,9 @@
 package com.roko.run.presentation.runs_overview
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,8 +17,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.boundsInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -63,6 +74,10 @@ private fun RunsOverviewScreen(
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = topAppBarState
     )
+    val density = LocalDensity.current
+    var screenHeightDp by remember { mutableStateOf(0.dp) }
+    var bottomPaddingForListContentDp by remember { mutableStateOf(0.dp) }
+
     RunstrackerScaffold(
         topAppBar = {
             RunstrackerToolbar(
@@ -101,16 +116,33 @@ private fun RunsOverviewScreen(
                 icon = RunIcon,
                 onClick = {
                     onAction(RunsOverviewAction.OnStartRunClick)
+                },
+                modifier = Modifier
+                    .onGloballyPositioned {
+                        val coordinateOfFabTopDp = density.run { it.boundsInParent().top.toDp() }
+                        bottomPaddingForListContentDp = screenHeightDp - coordinateOfFabTopDp
                 }
             )
+        },
+        modifier = Modifier
+            .onGloballyPositioned {
+                screenHeightDp = density.run { it.boundsInParent().bottom.toDp() }
         }
     ) { padding ->
+
+        val customPadding = PaddingValues(
+            top = padding.calculateTopPadding(),
+            bottom = bottomPaddingForListContentDp + 32.dp,
+            start = padding.calculateStartPadding(LocalLayoutDirection.current),
+            end = padding.calculateEndPadding(LocalLayoutDirection.current)
+        )
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .nestedScroll(scrollBehavior.nestedScrollConnection)
                 .padding(horizontal = 16.dp),
-            contentPadding = padding,
+            contentPadding = customPadding,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             items(
