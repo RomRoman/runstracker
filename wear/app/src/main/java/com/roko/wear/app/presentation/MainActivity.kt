@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
                             if (shouldStartRunning) {
                                 startService(
                                     ActiveRunService.createStartIntent(
-                                        applicationContext, this::class.java
+                                        applicationContext, MainActivity::class.java
                                     )
                                 )
                             } else {
