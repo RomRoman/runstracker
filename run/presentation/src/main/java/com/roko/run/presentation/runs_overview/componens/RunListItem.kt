@@ -54,9 +54,11 @@ import coil.compose.SubcomposeAsyncImage
 import com.roko.core.domain.location.Location
 import com.roko.core.domain.run.Run
 import com.roko.core.presentation.designsystem.CalendarIcon
+import com.roko.core.presentation.designsystem.CrossIcon
 import com.roko.core.presentation.designsystem.KeyboardArrowDownIcon
 import com.roko.core.presentation.designsystem.KeyboardArrowUpIcon
 import com.roko.core.presentation.designsystem.LocationIcon
+import com.roko.core.presentation.designsystem.LockIcon
 import com.roko.core.presentation.designsystem.RunOutlinedIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.run.presentation.R
@@ -99,41 +101,50 @@ fun RunListItem(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Box(
+            Row(
                 modifier = Modifier
                     .fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 RunningDateSection(
-                    dateTime = runUi.dateTime,
-                    modifier = Modifier.align(Alignment.CenterStart)
+                    dateTime = runUi.dateTime
                 )
-                IconButton( modifier = Modifier.align(Alignment.CenterEnd),
-                    onClick = {
-                    showDropDown = true
-                }) {
-                    Icon(
-                        imageVector = Icons.Default.MoreVert,
-                        contentDescription = stringResource(com.roko.core.presentation.designsystem.R.string.more_options),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                DropdownMenu(
-                    expanded = showDropDown,
-                    onDismissRequest = {
-                        showDropDown = false
-                    }
-                ) {
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                text = stringResource(R.string.delete)
-                            )
-                        },
+                Box {
+                    IconButton(
                         onClick = {
+                            showDropDown = true
+                        }) {
+                        Icon(
+                            imageVector = Icons.Default.MoreVert,
+                            contentDescription = stringResource(com.roko.core.presentation.designsystem.R.string.more_options),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = showDropDown,
+                        onDismissRequest = {
                             showDropDown = false
-                            onDeleteClick()
                         }
-                    )
+                    ) {
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = stringResource(R.string.delete)
+                                )
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = CrossIcon,
+                                    contentDescription = stringResource(R.string.delete)
+                                )
+                            },
+                            onClick = {
+                                showDropDown = false
+                                onDeleteClick()
+                            }
+                        )
+                    }
                 }
             }
             MapImage(imageUrl = runUi.mapPictureUrl)
