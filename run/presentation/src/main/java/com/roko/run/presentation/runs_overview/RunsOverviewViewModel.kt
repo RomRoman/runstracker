@@ -1,5 +1,8 @@
 package com.roko.run.presentation.runs_overview
 
+
+import android.location.Geocoder
+import android.os.Build
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,18 +11,23 @@ import androidx.lifecycle.viewModelScope
 import com.roko.core.domain.SessionStorage
 import com.roko.core.domain.run.RunRepository
 import com.roko.core.domain.SyncRunScheduler
+import com.roko.core.domain.location.Location
 import com.roko.run.presentation.runs_overview.mappers.toRunUi
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlin.time.Duration.Companion.minutes
 
 class RunsOverviewViewModel(
     private val runRepository: RunRepository,
     private val syncRunScheduler: SyncRunScheduler,
     private val applicationScope: CoroutineScope,
-    private val sessionStorage: SessionStorage
+    private val sessionStorage: SessionStorage,
+    private val geocoder: Geocoder
 ): ViewModel() {
 
     var state by mutableStateOf(RunsOverviewState())
@@ -56,6 +64,32 @@ class RunsOverviewViewModel(
             else -> Unit
         }
 
+    }
+
+    suspend fun getLocationAddress(location: Location): String? {
+        return if (Build.VERSION.SDK_INT < 33) {
+            withContext(Dispatchers.IO) {
+                geocoder.getFromLocation(
+                    location.latitude,
+                    location.longitude,
+                    1
+                )?.getOrNull(0)
+            }?.let { it.getAddressLine(0) }
+        } else {
+            suspendCancellableCoroutine { cancelable ->
+                geocoder.getFromLocation(
+                    location.latitude,
+                    location.longitude,
+                    1
+                ) { list ->
+                    list.firstOrNull()?.let {
+                        cancelable.resumeWith(
+                            Result.success(it.getAddressLine(0))
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun logout() {

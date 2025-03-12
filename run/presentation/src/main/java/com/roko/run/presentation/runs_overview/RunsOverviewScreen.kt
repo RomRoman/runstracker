@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.roko.core.domain.location.Location
 import com.roko.core.presentation.designsystem.AnalyticsIcon
 import com.roko.core.presentation.designsystem.LogoIcon
 import com.roko.core.presentation.designsystem.LogoutIcon
@@ -61,6 +62,9 @@ fun RunsOverviewScreenRoot(
                 else -> Unit
             }
             viewModel.onAction(action)
+        },
+        getAddress = { location ->
+            viewModel.getLocationAddress(location)
         }
     )
 }
@@ -68,7 +72,8 @@ fun RunsOverviewScreenRoot(
 @Composable
 private fun RunsOverviewScreen(
     state: RunsOverviewState,
-    onAction: (RunsOverviewAction) -> Unit
+    onAction: (RunsOverviewAction) -> Unit,
+    getAddress: suspend (location: Location) -> String?
 ) {
     val topAppBarState = rememberTopAppBarState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
@@ -154,6 +159,7 @@ private fun RunsOverviewScreen(
                     onDeleteClick = {
                         onAction(RunsOverviewAction.DeleteRun(it))
                     },
+                    getAddress = getAddress,
                     modifier = Modifier.animateItem()
                 )
             }
@@ -167,7 +173,8 @@ private fun RunsOverviewScreenPreview() {
      RunsTrackerTheme{
         RunsOverviewScreen(
             state = RunsOverviewState(),
-            onAction = {}
+            onAction = {},
+            getAddress = { "Location Address string" }
         )
     }
 }

@@ -25,6 +25,7 @@ fun Run.toRunUi(): RunUi {
         duration = duration.formatted(),
         dateTime = formattedDateTime,
         distance = distanceKm.toFormattedKm(),
+        location = location,
         avgSpeed = avgSpeedKmh.toFormattedKmh(),
         maxSpeed = maxSpeedKmh.toFormattedKmh(),
         pace = duration.toFormattedPace(distanceKm),

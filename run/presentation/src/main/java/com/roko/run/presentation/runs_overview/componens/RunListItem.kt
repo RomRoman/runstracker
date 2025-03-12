@@ -39,7 +39,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,6 +72,7 @@ import kotlin.time.Duration.Companion.seconds
 fun RunListItem(
     runUi: RunUi,
     onDeleteClick: () -> Unit,
+    getAddress: suspend (Location) -> String?,
     modifier: Modifier = Modifier
 ) {
     var showDropDown by remember {
@@ -81,6 +81,9 @@ fun RunListItem(
     var expanded by rememberSaveable {
         mutableStateOf(false)
     }
+
+    var addressString: String? by rememberSaveable { mutableStateOf(null ) }
+    val unknownAddressString = stringResource(R.string.unknown_address)
 
     Box {
         Column(
@@ -139,11 +142,16 @@ fun RunListItem(
                 modifier = Modifier.fillMaxWidth()
             )
             if (expanded) {
+                LaunchedEffect(runUi.location) {
+                    if(addressString == null) {
+                        addressString = getAddress(runUi.location) ?: unknownAddressString
+                    }
+                }
                 HorizontalDivider(
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                 )
                 RunningLocationSection(
-                    locationString = "TODO Real location"
+                    locationString = addressString ?: "..."
                 )
                 DataGrid(
                     run = runUi,
@@ -405,7 +413,8 @@ private fun RunListItemPreview() {
                 avgHeartRate = 105,
                 maxHeartRate = 147
             ).toRunUi(),
-            onDeleteClick = {}
+            onDeleteClick = {},
+            getAddress = { "Unknown Location" }
         )
     }
 }
