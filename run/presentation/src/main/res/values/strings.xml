@@ -28,4 +28,6 @@
     <string name="heart_rate">Heart rate</string>
     <string name="avg_heart_rate">Ø Heart Rate</string>
     <string name="max_heart_rate">Max Heart Rate</string>
+    <string name="expand">Expand item</string>
+    <string name="shrink">Shrink item</string>
 </resources>

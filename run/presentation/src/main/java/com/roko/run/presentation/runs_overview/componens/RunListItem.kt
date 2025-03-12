@@ -5,6 +5,7 @@ package com.roko.run.presentation.runs_overview.componens
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,18 +23,24 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +55,9 @@ import coil.compose.SubcomposeAsyncImage
 import com.roko.core.domain.location.Location
 import com.roko.core.domain.run.Run
 import com.roko.core.presentation.designsystem.CalendarIcon
+import com.roko.core.presentation.designsystem.KeyboardArrowDownIcon
+import com.roko.core.presentation.designsystem.KeyboardArrowUpIcon
+import com.roko.core.presentation.designsystem.LocationIcon
 import com.roko.core.presentation.designsystem.RunOutlinedIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.run.presentation.R
@@ -68,6 +78,10 @@ fun RunListItem(
     var showDropDown by remember {
         mutableStateOf(false)
     }
+    var expanded by rememberSaveable {
+        mutableStateOf(false)
+    }
+
     Box {
         Column(
             modifier = modifier
@@ -82,39 +96,76 @@ fun RunListItem(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(),
+            ) {
+                RunningDateSection(
+                    dateTime = runUi.dateTime,
+                    modifier = Modifier.align(Alignment.CenterStart)
+                )
+                IconButton( modifier = Modifier.align(Alignment.CenterEnd),
+                    onClick = {
+                    showDropDown = true
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(com.roko.core.presentation.designsystem.R.string.more_options),
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                DropdownMenu(
+                    expanded = showDropDown,
+                    onDismissRequest = {
+                        showDropDown = false
+                    }
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = stringResource(R.string.delete)
+                            )
+                        },
+                        onClick = {
+                            showDropDown = false
+                            onDeleteClick()
+                        }
+                    )
+                }
+            }
             MapImage(imageUrl = runUi.mapPictureUrl)
             RunningTimeSection(
                 duration = runUi.duration,
                 modifier = Modifier.fillMaxWidth()
             )
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-            )
-            RunningDateSection(
-                dateTime = runUi.dateTime,
-            )
-            DataGrid(
-                run = runUi,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-        DropdownMenu(
-            expanded = showDropDown,
-            onDismissRequest = {
-                showDropDown = false
+            if (expanded) {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                )
+                RunningLocationSection(
+                    locationString = "TODO Real location"
+                )
+                DataGrid(
+                    run = runUi,
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
-        ) {
-            DropdownMenuItem(
-                text = {
-                    Text(
-                        text = stringResource(R.string.delete)
-                    )
-                },
-                onClick = {
-                    showDropDown = false
-                    onDeleteClick()
-                }
+            Icon(
+                imageVector = if (expanded) {
+                    KeyboardArrowUpIcon
+                } else KeyboardArrowDownIcon,
+                contentDescription = if (expanded) {
+                    stringResource(R.string.shrink)
+                } else  stringResource(R.string.expand),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .size(10.dp)
+                    .clickable {
+                        expanded = !expanded
+                    }
             )
+
         }
     }
 }
@@ -124,13 +175,19 @@ private fun MapImage(
     imageUrl: String?,
     modifier: Modifier = Modifier
 ) {
+    val mapImageShape = RoundedCornerShape(15.dp)
     SubcomposeAsyncImage(
         model = imageUrl,
         contentDescription = stringResource(R.string.run_map),
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(16 / 9f)
-            .clip(RoundedCornerShape(15.dp)),
+            .clip(mapImageShape)
+            .border(
+                width = 1.dp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                shape = mapImageShape
+            ),
         loading = {
             Box(
                 modifier = Modifier
@@ -224,6 +281,28 @@ private fun RunningDateSection(
         Spacer(modifier = Modifier.width(16.dp))
         Text(
             text = dateTime,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun RunningLocationSection(
+    locationString: String,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            imageVector = LocationIcon,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.width(16.dp))
+        Text(
+            text = locationString,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
