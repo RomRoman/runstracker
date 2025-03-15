@@ -15,6 +15,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.roko.core.domain.location.Location
+import com.roko.core.domain.run.Run
 import com.roko.core.presentation.designsystem.AnalyticsIcon
 import com.roko.core.presentation.designsystem.LogoIcon
 import com.roko.core.presentation.designsystem.LogoutIcon
@@ -39,10 +41,15 @@ import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.core.presentation.designsystem.components.RunstrackerFloatingActionButton
 import com.roko.core.presentation.designsystem.components.RunstrackerScaffold
 import com.roko.core.presentation.designsystem.components.RunstrackerToolbar
+import com.roko.core.presentation.designsystem.components.pull_to_refresh.RtPullToRefreshLayout
 import com.roko.core.presentation.designsystem.components.util.DropDownItem
 import com.roko.run.presentation.R
 import com.roko.run.presentation.runs_overview.componens.RunListItem
+import com.roko.run.presentation.runs_overview.mappers.toRunUi
 import org.koin.androidx.compose.koinViewModel
+import java.time.ZonedDateTime
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun RunsOverviewScreenRoot(
@@ -55,7 +62,7 @@ fun RunsOverviewScreenRoot(
     RunsOverviewScreen(
         state = viewModel.state,
         onAction = { action ->
-            when(action) {
+            when (action) {
                 RunsOverviewAction.OnAnalyticsClick -> onAnalyticsClick()
                 RunsOverviewAction.OnStartRunClick -> onStartRunClick()
                 RunsOverviewAction.OnLogoutClick -> onLogoutClick()
@@ -63,6 +70,7 @@ fun RunsOverviewScreenRoot(
             }
             viewModel.onAction(action)
         },
+        onRefresh = viewModel::onRefresh,
         getAddress = { location ->
             viewModel.getLocationAddress(location)
         }
@@ -73,12 +81,15 @@ fun RunsOverviewScreenRoot(
 private fun RunsOverviewScreen(
     state: RunsOverviewState,
     onAction: (RunsOverviewAction) -> Unit,
+    onRefresh: () -> Unit,
     getAddress: suspend (location: Location) -> String?
 ) {
     val topAppBarState = rememberTopAppBarState()
+    val refreshState = rememberPullToRefreshState()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(
         state = topAppBarState
     )
+
     val density = LocalDensity.current
     var screenHeightDp by remember { mutableStateOf(0.dp) }
     var bottomPaddingForListContentDp by remember { mutableStateOf(0.dp) }
@@ -99,12 +110,12 @@ private fun RunsOverviewScreen(
                         title = stringResource(R.string.logout)
                     ),
                 ),
-                onMenuItemClick = {index ->
-                    when(index) {
+                onMenuItemClick = { index ->
+                    when (index) {
                         0 -> onAction(RunsOverviewAction.OnAnalyticsClick)
                         1 -> onAction(RunsOverviewAction.OnLogoutClick)
                     }
-                    
+
                 },
                 startContent = {
                     Icon(
@@ -126,42 +137,50 @@ private fun RunsOverviewScreen(
                     .onGloballyPositioned {
                         val coordinateOfFabTopDp = density.run { it.boundsInParent().top.toDp() }
                         bottomPaddingForListContentDp = screenHeightDp - coordinateOfFabTopDp
-                }
+                    }
             )
         },
         modifier = Modifier
             .onGloballyPositioned {
                 screenHeightDp = density.run { it.boundsInParent().bottom.toDp() }
-        }
+            }
     ) { padding ->
 
         val customPadding = PaddingValues(
-            top = padding.calculateTopPadding(),
+            top = 16.dp,
             bottom = bottomPaddingForListContentDp + 32.dp,
             start = padding.calculateStartPadding(LocalLayoutDirection.current),
             end = padding.calculateEndPadding(LocalLayoutDirection.current)
         )
 
-        LazyColumn(
+        RtPullToRefreshLayout(
+            pullToRefreshState = refreshState,
+            onRefresh = onRefresh,
+            isRefreshing = state.isRefreshing,
             modifier = Modifier
-                .fillMaxSize()
-                .nestedScroll(scrollBehavior.nestedScrollConnection)
-                .padding(horizontal = 16.dp),
-            contentPadding = customPadding,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(top = padding.calculateTopPadding())
         ) {
-            items(
-                items = state.runs,
-                key = { it.id }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    .padding(horizontal = 16.dp),
+                contentPadding = customPadding,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                RunListItem(
-                    runUi = it,
-                    onDeleteClick = {
-                        onAction(RunsOverviewAction.DeleteRun(it))
-                    },
-                    getAddress = getAddress,
-                    modifier = Modifier.animateItem()
-                )
+                items(
+                    items = state.runs,
+                    key = { it.id }
+                ) {
+                    RunListItem(
+                        runUi = it,
+                        onDeleteClick = {
+                            onAction(RunsOverviewAction.DeleteRun(it))
+                        },
+                        getAddress = getAddress,
+                        modifier = Modifier.animateItem()
+                    )
+                }
             }
         }
     }
@@ -170,10 +189,38 @@ private fun RunsOverviewScreen(
 @Preview
 @Composable
 private fun RunsOverviewScreenPreview() {
-     RunsTrackerTheme{
+    RunsTrackerTheme {
         RunsOverviewScreen(
-            state = RunsOverviewState(),
+            state = RunsOverviewState(
+                runs = listOf(
+                    Run(
+                        id = "111",
+                        duration = 10.minutes + 33.seconds,
+                        dateTimeUtc = ZonedDateTime.now(),
+                        distanceMeters = 2365,
+                        location = Location(0.0, 0.0),
+                        maxSpeedKmh = 15.764,
+                        totalElevationMeters = 45,
+                        mapPictureUrl = null,
+                        avgHeartRate = 105,
+                        maxHeartRate = 147
+                    ).toRunUi(),
+                    Run(
+                        id = "112",
+                        duration = 40.minutes + 26.seconds,
+                        dateTimeUtc = ZonedDateTime.now(),
+                        distanceMeters = 4041,
+                        location = Location(0.0, 0.0),
+                        maxSpeedKmh = 13.842,
+                        totalElevationMeters = 45,
+                        mapPictureUrl = null,
+                        avgHeartRate = 116,
+                        maxHeartRate = 156
+                    ).toRunUi()
+                )
+            ),
             onAction = {},
+            onRefresh = {},
             getAddress = { "Location Address string" }
         )
     }

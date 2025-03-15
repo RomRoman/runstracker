@@ -21,6 +21,7 @@ import io.ktor.client.plugins.plugin
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -35,14 +36,26 @@ class OfflineFirstRunRepository(
     private val client: HttpClient
 ): RunRepository {
 
+    private var lastFetchedTimeMillis = 0L
+    private val isTimeToRefresh: Boolean
+        get() = System.currentTimeMillis() - lastFetchedTimeMillis > REFRESH_THRESHOLD_MILLIS
+
     override fun getRuns(): Flow<List<Run>> {
         return localRunDatasource.getRuns()
+    }
+
+    override suspend fun refreshRuns(): EmptyResult<DataError> = if (isTimeToRefresh) {
+        fetchRuns()
+    } else {
+        delay(500)
+        Result.Success(Unit).asEmptyDataResult()
     }
 
     override suspend fun fetchRuns(): EmptyResult<DataError> {
         return when(val result = remoteRunDataSource.getRuns()) {
             is Result.Error -> result.asEmptyDataResult()
             is Result.Success -> {
+                lastFetchedTimeMillis = System.currentTimeMillis()
                 applicationScope.async {
                     localRunDatasource.deleteAllRuns() // clear DB before inserting runs from server
                     localRunDatasource.upsertRuns(result.data).asEmptyDataResult()
@@ -168,4 +181,9 @@ class OfflineFirstRunRepository(
 
         return result
     }
+
+    companion object {
+        const val REFRESH_THRESHOLD_MILLIS = 60_000L
+    }
+
 }

@@ -66,6 +66,14 @@ class RunsOverviewViewModel(
 
     }
 
+    fun onRefresh() {
+        state = state.copy(isRefreshing = true)
+        viewModelScope.launch {
+            runRepository.refreshRuns()
+            state = state.copy(isRefreshing = false)
+        }
+    }
+
     suspend fun getLocationAddress(location: Location): String? {
         return if (Build.VERSION.SDK_INT < 33) {
             withContext(Dispatchers.IO) {
