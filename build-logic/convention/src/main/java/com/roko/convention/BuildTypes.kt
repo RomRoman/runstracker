@@ -39,7 +39,7 @@ internal fun Project.configureBuildTypes(
                             configureDebugBuildType(apiKey)
                         }
                         release {
-                            configureReleaseBuildType(commonExtension, apiKey)
+                            configureReleaseBuildType(commonExtension, apiKey, false)
                         }
                     }
                 }
@@ -51,7 +51,7 @@ internal fun Project.configureBuildTypes(
                             configureDebugBuildType(apiKey)
                         }
                         release {
-                            configureReleaseBuildType(commonExtension, apiKey, false)
+                            configureDynamicModuleReleaseBuildType(apiKey)
                         }
                     }
                 }
@@ -78,4 +78,17 @@ private fun BuildType.configureReleaseBuildType(
         commonExtension.getDefaultProguardFile("proguard-android-optimize.txt"),
         "proguard-rules.pro"
     )
+}
+
+private fun BuildType.configureDynamicModuleReleaseBuildType(
+    apiKey: String
+) {
+    buildConfigField("String", "API_KEY", "\"$apiKey\"")
+    buildConfigField("String", "BASE_URL", "\"https://runique.pl-coding.com:8080\"")
+
+    isMinifyEnabled = false
+    proguardFiles(
+        "proguard-rules.pro"
+    )
+
 }
