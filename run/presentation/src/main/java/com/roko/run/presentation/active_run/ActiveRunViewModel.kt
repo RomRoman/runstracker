@@ -7,6 +7,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.roko.core.connectivity.domain.messaging.MessagingAction
+import com.roko.core.domain.InternetConnectivityObserver
 import com.roko.core.domain.location.Location
 import com.roko.core.domain.run.Run
 import com.roko.core.domain.run.RunRepository
@@ -34,12 +35,22 @@ class ActiveRunViewModel(
     private val runningTracker: RunningTracker,
     private val runRepository: RunRepository,
     private val watchConnector: WatchConnector,
-    private val applicationScope: CoroutineScope
+    private val applicationScope: CoroutineScope,
+    private val connectivityObserver: InternetConnectivityObserver
 ): ViewModel() {
+
+    private val isInternetAvailable = connectivityObserver
+        .isConnected
+        .stateIn(
+            viewModelScope,
+            SharingStarted.WhileSubscribed(5_000L),
+            true
+        )
 
     var state by mutableStateOf(ActiveRunState(
         shouldTrack = ActiveRunService.isServiceActive.value && runningTracker.isTracking.value,
-        hasStartedRunning = ActiveRunService.isServiceActive.value
+        hasStartedRunning = ActiveRunService.isServiceActive.value,
+        isConnectedToInternet = isInternetAvailable.value,
     ))
         private set
 

@@ -14,4 +14,5 @@ data class ActiveRunState(
     val isSavingRun: Boolean = false,
     val showLocationRational: Boolean = false,
     val showNotificationRational: Boolean = false,
+    val isConnectedToInternet: Boolean = true,
 )
