@@ -20,6 +20,8 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import timber.log.Timber
+import java.io.IOException
 import kotlin.time.Duration.Companion.minutes
 
 class RunsOverviewViewModel(
@@ -77,24 +79,38 @@ class RunsOverviewViewModel(
     suspend fun getLocationAddress(location: Location): String? {
         return if (Build.VERSION.SDK_INT < 33) {
             withContext(Dispatchers.IO) {
-                geocoder.getFromLocation(
-                    location.latitude,
-                    location.longitude,
-                    1
-                )?.getOrNull(0)
-            }?.let { it.getAddressLine(0) }
+                try {
+                    geocoder.getFromLocation(
+                        location.latitude,
+                        location.longitude,
+                        1
+                    )
+                        ?.getOrNull(0)
+                        ?.getAddressLine(0)
+                } catch (ex: IOException) {
+                    Timber.tag("Geocoder").e("Error getting location address")
+                    return@withContext ""
+                }
+            }
         } else {
             suspendCancellableCoroutine { cancelable ->
-                geocoder.getFromLocation(
-                    location.latitude,
-                    location.longitude,
-                    1
-                ) { list ->
-                    list.firstOrNull()?.let {
-                        cancelable.resumeWith(
-                            Result.success(it.getAddressLine(0))
-                        )
+                try {
+                    geocoder.getFromLocation(
+                        location.latitude,
+                        location.longitude,
+                        1
+                    ) { list ->
+                        list.firstOrNull()?.let {
+                            cancelable.resumeWith(
+                                Result.success(it.getAddressLine(0))
+                            )
+                        }
                     }
+                } catch (ex: IOException) {
+                    Timber.tag("Geocoder").e("Error getting location address")
+                    cancelable.resumeWith(
+                        Result.success("")
+                    )
                 }
             }
         }
