@@ -22,6 +22,7 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -39,18 +40,9 @@ class ActiveRunViewModel(
     private val connectivityObserver: InternetConnectivityObserver
 ): ViewModel() {
 
-    private val isInternetAvailable = connectivityObserver
-        .isConnected
-        .stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(5_000L),
-            true
-        )
-
     var state by mutableStateOf(ActiveRunState(
         shouldTrack = ActiveRunService.isServiceActive.value && runningTracker.isTracking.value,
         hasStartedRunning = ActiveRunService.isServiceActive.value,
-        isConnectedToInternet = isInternetAvailable.value,
     ))
         private set
 
@@ -69,6 +61,17 @@ class ActiveRunViewModel(
     }.stateIn(viewModelScope, SharingStarted.Lazily, false)
 
     init {
+
+        connectivityObserver
+            .isConnected
+            .distinctUntilChanged()
+            .onEach {
+                state = state.copy(
+                    isConnectedToInternet = it
+                )
+            }
+            .launchIn(viewModelScope)
+
         hasLocationPermission
             .onEach { hasPermission ->
                 if (hasPermission) {

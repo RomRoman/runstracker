@@ -216,6 +216,7 @@ private fun ActiveRunScreen(
 
             RunDataCard(
                 elapsedTime = state.elapsedTime,
+                isConnectedToInternet = state.isConnectedToInternet,
                 runData = state.runData,
                 modifier = Modifier
                     .padding(padding)
