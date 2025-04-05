@@ -58,15 +58,14 @@ import com.roko.core.presentation.designsystem.CrossIcon
 import com.roko.core.presentation.designsystem.KeyboardArrowDownIcon
 import com.roko.core.presentation.designsystem.KeyboardArrowUpIcon
 import com.roko.core.presentation.designsystem.LocationIcon
-import com.roko.core.presentation.designsystem.LockIcon
 import com.roko.core.presentation.designsystem.RunOutlinedIcon
 import com.roko.core.presentation.designsystem.RunsTrackerTheme
 import com.roko.run.presentation.R
 import com.roko.run.presentation.runs_overview.mappers.toRunUi
 import com.roko.run.presentation.runs_overview.model.RunDataUi
 import com.roko.run.presentation.runs_overview.model.RunUi
-import kotlin.math.max
 import java.time.ZonedDateTime
+import kotlin.math.max
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -98,8 +97,9 @@ fun RunListItem(
                         showDropDown = true
                     }
                 )
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal =  16.dp)
+                .padding(top = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
                 modifier = Modifier
@@ -147,44 +147,53 @@ fun RunListItem(
                     }
                 }
             }
+            Spacer(modifier = Modifier.height(16.dp))
             MapImage(imageUrl = runUi.mapPictureUrl)
+            Spacer(modifier = Modifier.height(16.dp))
             RunningTimeSection(
                 duration = runUi.duration,
                 modifier = Modifier.fillMaxWidth()
             )
+            IconButton(
+                onClick = { expanded = !expanded },
+            ) {
+                Icon(
+                    imageVector = if (expanded) {
+                        KeyboardArrowUpIcon
+                    } else KeyboardArrowDownIcon,
+                    contentDescription = if (expanded) {
+                        stringResource(R.string.shrink)
+                    } else stringResource(R.string.expand),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .size(20.dp)
+                )
+            }
             if (expanded) {
                 LaunchedEffect(runUi.location) {
                     if(addressString == null) {
                         addressString = getAddress(runUi.location) ?: unknownAddressString
                     }
                 }
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
-                )
-                RunningLocationSection(
-                    locationString = addressString ?: "..."
-                )
-                DataGrid(
-                    run = runUi,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp)
+                        .clickable { expanded = !expanded },
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
+                    )
+                    RunningLocationSection(
+                        locationString = addressString ?: "..."
+                    )
+                    DataGrid(
+                        run = runUi,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
-            Icon(
-                imageVector = if (expanded) {
-                    KeyboardArrowUpIcon
-                } else KeyboardArrowDownIcon,
-                contentDescription = if (expanded) {
-                    stringResource(R.string.shrink)
-                } else  stringResource(R.string.expand),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .size(10.dp)
-                    .clickable {
-                        expanded = !expanded
-                    }
-            )
-
         }
     }
 }

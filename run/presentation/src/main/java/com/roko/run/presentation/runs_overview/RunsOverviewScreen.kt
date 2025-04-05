@@ -2,6 +2,10 @@
 
 package com.roko.run.presentation.runs_overview
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
@@ -23,10 +27,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.boundsInParent
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -90,9 +94,16 @@ private fun RunsOverviewScreen(
         state = topAppBarState
     )
 
-    val density = LocalDensity.current
-    var screenHeightDp by remember { mutableStateOf(0.dp) }
-    var bottomPaddingForListContentDp by remember { mutableStateOf(0.dp) }
+    var isFabVisible by remember { mutableStateOf(true) }
+
+    val fabScrollConnection = remember { object : NestedScrollConnection {
+        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+            isFabVisible = if (available.y > 0) true
+            else if (available.y < 0) false
+            else isFabVisible
+            return super.onPreScroll(available, source)
+        }
+    } }
 
     RunstrackerScaffold(
         topAppBar = {
@@ -128,27 +139,24 @@ private fun RunsOverviewScreen(
             )
         },
         floatingActionButton = {
-            RunstrackerFloatingActionButton(
-                icon = RunIcon,
-                onClick = {
-                    onAction(RunsOverviewAction.OnStartRunClick)
-                },
-                modifier = Modifier
-                    .onGloballyPositioned {
-                        val coordinateOfFabTopDp = density.run { it.boundsInParent().top.toDp() }
-                        bottomPaddingForListContentDp = screenHeightDp - coordinateOfFabTopDp
-                    }
-            )
-        },
-        modifier = Modifier
-            .onGloballyPositioned {
-                screenHeightDp = density.run { it.boundsInParent().bottom.toDp() }
+            AnimatedVisibility(
+                visible = isFabVisible,
+                enter = scaleIn(animationSpec = tween(durationMillis = 200)),
+                exit = scaleOut(animationSpec = tween(durationMillis = 200))
+            ) {
+                RunstrackerFloatingActionButton(
+                    icon = RunIcon,
+                    onClick = {
+                        onAction(RunsOverviewAction.OnStartRunClick)
+                    },
+                )
             }
+        },
     ) { padding ->
 
         val customPadding = PaddingValues(
             top = 16.dp,
-            bottom = bottomPaddingForListContentDp + 32.dp,
+            bottom = padding.calculateBottomPadding() + 32.dp,
             start = padding.calculateStartPadding(LocalLayoutDirection.current),
             end = padding.calculateEndPadding(LocalLayoutDirection.current)
         )
@@ -164,6 +172,7 @@ private fun RunsOverviewScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    .nestedScroll(fabScrollConnection)
                     .padding(horizontal = 16.dp),
                 contentPadding = customPadding,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
