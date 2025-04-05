@@ -31,4 +31,6 @@
     <string name="expand">Expand item</string>
     <string name="shrink">Shrink item</string>
     <string name="unknown_address">Unknown Location</string>
+    <string name="connected_to_internet">Back online</string>
+    <string name="not_connected_to_internet">You are offline</string>
 </resources>
