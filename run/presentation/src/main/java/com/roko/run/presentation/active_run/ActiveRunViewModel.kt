@@ -42,6 +42,7 @@ class ActiveRunViewModel(
     var state by mutableStateOf(ActiveRunState(
         shouldTrack = ActiveRunService.isServiceActive.value && runningTracker.isTracking.value,
         hasStartedRunning = ActiveRunService.isServiceActive.value,
+        isConnectedToInternet = connectivityObserver.isNetworkAvailable()
     ))
         private set
 

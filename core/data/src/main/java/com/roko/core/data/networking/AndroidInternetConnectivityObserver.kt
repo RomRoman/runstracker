@@ -18,6 +18,10 @@ class AndroidInternetConnectivityObserver(
 
     private val connectivityManager = context.getSystemService<ConnectivityManager>()!!
 
+    override fun isNetworkAvailable(): Boolean =
+        connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
+                    ?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) ?: false
+
     override val isConnected: Flow<Boolean>
         get() = callbackFlow {
             val callback = object : NetworkCallback() {
