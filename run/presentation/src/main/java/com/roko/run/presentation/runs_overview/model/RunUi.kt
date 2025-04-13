@@ -15,4 +15,5 @@ data class RunUi(
     val avgHeartRate: String,
     val maxHeartRate: String,
     val mapPictureUrl: String?,
+    val isSynchronized: Boolean
 )

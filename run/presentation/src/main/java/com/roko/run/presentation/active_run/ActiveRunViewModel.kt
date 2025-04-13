@@ -12,17 +12,16 @@ import com.roko.core.domain.location.Location
 import com.roko.core.domain.run.Run
 import com.roko.core.domain.run.RunRepository
 import com.roko.core.domain.util.Result
+import com.roko.core.notification.ActiveRunService
 import com.roko.core.presentation.ui.asUiText
 import com.roko.run.domain.LocationDataCalculator
 import com.roko.run.domain.RunningTracker
 import com.roko.run.domain.WatchConnector
-import com.roko.core.notification.ActiveRunService
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -64,7 +63,6 @@ class ActiveRunViewModel(
 
         connectivityObserver
             .isConnected
-            .distinctUntilChanged()
             .onEach {
                 state = state.copy(
                     isConnectedToInternet = it
@@ -204,6 +202,7 @@ class ActiveRunViewModel(
                 } else {
                     state.runData.heartRates.max()
                 },
+                isSynchronized = false
             )
 
             runningTracker.finishRun() // Call it before the when block to be insure it finishes the run before ViewModel will be erased

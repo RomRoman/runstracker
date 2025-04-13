@@ -15,7 +15,8 @@ data class Run(
     val totalElevationMeters: Int,
     val mapPictureUrl: String?,
     val avgHeartRate: Int?,
-    val maxHeartRate: Int?
+    val maxHeartRate: Int?,
+    val isSynchronized: Boolean
 ) {
     val avgSpeedKmh: Double
         get() = (distanceMeters / 1_000.0) / duration.toDouble(DurationUnit.HOURS)

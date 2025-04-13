@@ -10,6 +10,7 @@ import com.roko.core.domain.InternetConnectivityObserver
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 
 class AndroidInternetConnectivityObserver(
     context: Context
@@ -52,5 +53,5 @@ class AndroidInternetConnectivityObserver(
             awaitClose {
                 connectivityManager.unregisterNetworkCallback(callback)
             }
-        }
+        }.distinctUntilChanged()
 }

@@ -21,7 +21,8 @@ fun RunEntity.toRun() = Run(
     totalElevationMeters = totalElevationMeters,
     mapPictureUrl = mapPictureUrl,
     avgHeartRate = avgHeartRate,
-    maxHeartRate = maxHeartRate
+    maxHeartRate = maxHeartRate,
+    isSynchronized = isSynchronized
 )
 
 fun Run.toRunEntity() = RunEntity(
@@ -36,5 +37,6 @@ fun Run.toRunEntity() = RunEntity(
     totalElevationMeters = totalElevationMeters,
     mapPictureUrl = mapPictureUrl,
     avgHeartRate = avgHeartRate,
-    maxHeartRate = maxHeartRate
+    maxHeartRate = maxHeartRate,
+    isSynchronized = isSynchronized
 )

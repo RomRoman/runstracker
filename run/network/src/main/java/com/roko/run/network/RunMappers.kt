@@ -16,7 +16,8 @@ fun RunDto.toRun() = Run(
     totalElevationMeters = totalElevationMeters,
     mapPictureUrl = mapPictureUrl,
     avgHeartRate = avgHeartRate,
-    maxHeartRate = maxHeartRate
+    maxHeartRate = maxHeartRate,
+    isSynchronized = true
 )
 
 fun Run.toCreateRunRequest() = CreateRunRequest(

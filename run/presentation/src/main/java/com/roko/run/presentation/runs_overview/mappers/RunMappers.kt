@@ -32,6 +32,7 @@ fun Run.toRunUi(): RunUi {
         totalElevation = totalElevationMeters.toFormattedMeters(),
         mapPictureUrl = mapPictureUrl,
         avgHeartRate = avgHeartRate.toFormattedHeartRate(),
-        maxHeartRate = maxHeartRate.toFormattedHeartRate()
+        maxHeartRate = maxHeartRate.toFormattedHeartRate(),
+        isSynchronized = isSynchronized
     )
 }

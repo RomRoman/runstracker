@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -152,6 +153,7 @@ fun RunListItem(
             Spacer(modifier = Modifier.height(16.dp))
             RunningTimeSection(
                 duration = runUi.duration,
+                isRunSynchronized = runUi.isSynchronized,
                 modifier = Modifier.fillMaxWidth()
             )
             IconButton(
@@ -248,7 +250,8 @@ private fun MapImage(
 @Composable
 private fun RunningTimeSection(
     duration: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isRunSynchronized: Boolean = true,
 ) {
     Row(
         modifier = modifier,
@@ -286,6 +289,13 @@ private fun RunningTimeSection(
             Text(
                 text = duration,
                 color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        if (!isRunSynchronized) {
+            Icon(
+                imageVector = Icons.Outlined.Warning,
+                contentDescription = stringResource(R.string.dont_synchronized),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
     }
@@ -431,7 +441,8 @@ private fun RunListItemPreview() {
                 totalElevationMeters = 45,
                 mapPictureUrl = null,
                 avgHeartRate = 105,
-                maxHeartRate = 147
+                maxHeartRate = 147,
+                isSynchronized = false
             ).toRunUi(),
             onDeleteClick = {},
             getAddress = { "Unknown Location" }

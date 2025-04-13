@@ -212,7 +212,8 @@ private fun RunsOverviewScreenPreview() {
                         totalElevationMeters = 45,
                         mapPictureUrl = null,
                         avgHeartRate = 105,
-                        maxHeartRate = 147
+                        maxHeartRate = 147,
+                        isSynchronized = false
                     ).toRunUi(),
                     Run(
                         id = "112",
@@ -224,7 +225,8 @@ private fun RunsOverviewScreenPreview() {
                         totalElevationMeters = 45,
                         mapPictureUrl = null,
                         avgHeartRate = 116,
-                        maxHeartRate = 156
+                        maxHeartRate = 156,
+                        isSynchronized = true
                     ).toRunUi()
                 )
             ),
