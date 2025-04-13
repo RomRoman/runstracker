@@ -179,6 +179,7 @@ class ActiveRunViewModel(
     private fun finishRun(mapPictureBytes: ByteArray) {
         val locations = state.runData.locations
         if (locations.isEmpty() || locations.first().size <= 1) {
+            runningTracker.finishRun()
             state = state.copy(isSavingRun = false)
             return
         }

@@ -3,15 +3,18 @@ package com.roko.run.data
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.roko.core.database.dao.RunDao
 import com.roko.core.database.dao.RunPendingSyncDao
 import com.roko.core.database.mappers.toRun
+import com.roko.core.database.mappers.toRunEntity
 import com.roko.core.domain.run.RemoteRunDataSource
 
 class CreateRunWorker(
     context: Context,
     private val params: WorkerParameters,
     private val remoteRunDataSource: RemoteRunDataSource,
-    private val pendingSyncDao: RunPendingSyncDao
+    private val pendingSyncDao: RunPendingSyncDao,
+    private val runDao: RunDao
 ): CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
@@ -28,6 +31,7 @@ class CreateRunWorker(
             is com.roko.core.domain.util.Result.Error -> result.error.toWorkResult()
             is com.roko.core.domain.util.Result.Success -> {
                 pendingSyncDao.deleteRunPendingSyncEntity(pendingRunId)
+                runDao.upsertRun(result.data.toRunEntity())
                 Result.success()
             }
         }

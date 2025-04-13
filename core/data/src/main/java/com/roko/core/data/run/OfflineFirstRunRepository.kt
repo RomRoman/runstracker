@@ -79,7 +79,7 @@ class OfflineFirstRunRepository(
                 applicationScope.launch {
                     syncRunScheduler.scheduleSync(
                         type = SyncRunScheduler.SyncType.CreateRun(
-                            run = run,
+                            run = runWithId,
                             mapPictureBytes = mapPicture
                         )
                     )
